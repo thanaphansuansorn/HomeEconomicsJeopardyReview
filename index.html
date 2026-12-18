@@ -82,6 +82,19 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 10px}
 .camoff{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);background:#06103f}
 .camoff[hidden]{display:none}
 .fun{text-align:center;color:var(--soft);font-size:14px;margin:6px 0 0}
+main.cam{max-width:1700px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30%);gap:clamp(10px,1.5vw,20px);align-items:start}
+main.cam.big{grid-template-columns:minmax(0,1fr) minmax(0,46%)}
+main.cam #prog{grid-column:1/-1}
+main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clamp(10px,.95vw,15px)}
+@media(max-width:900px){main.cam,main.cam.big{grid-template-columns:minmax(0,1fr)}}
+.pip{background:#000;border:4px solid var(--gold);border-radius:14px;overflow:hidden;position:sticky;top:10px}
+.pip[hidden]{display:none}
+.pip canvas{display:block;width:100%;height:auto}
+.pip .bar{display:flex;gap:6px;justify-content:space-between;align-items:center;background:var(--gold);color:#0a1a8f;padding:4px 6px;font-weight:800}
+.pip .bar span{flex:1;padding-left:4px}
+.pip .bar button{min-height:36px;padding:4px 10px;background:#0a1a8f;color:#fff;font-size:14px}
+#pipShow{position:fixed;right:16px;bottom:16px;z-index:4;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#pipShow[hidden]{display:none}
 
 #camDlg .box{width:min(1300px,100%);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:900px){#camDlg .box{grid-template-columns:minmax(0,1fr)}}
@@ -151,13 +164,17 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 10px}
 </header>
 <main>
   <div id="board" aria-label="Game board"></div>
+  <div class="pip" id="pip" hidden aria-label="Live camera">
+    <div class="bar"><span>Live camera</span><button id="pipBig">Bigger</button><button id="pipHide">Hide</button></div>
+    <canvas id="pipCv" width="640" height="480"></canvas>
+  </div>
   <p id="prog"></p>
 </main>
 
 <section class="how" aria-label="How to play">
   <ol>
     <li><b>Everybody plays alone.</b> Each student has a worksheet and a pen.</li>
-    <li><b>Walk</b> to box A, B or C before the time ends. The camera finds your faces, just for fun.</li>
+    <li><b>Walk</b> to box A, B or C before the time ends. The live camera shows you on screen and finds your faces, just for fun.</li>
     <li><b>Reveal.</b> The correct answer shows in the same short words as the worksheet.</li>
     <li><b>Write</b> it in the square for that tile. Tick the box if you stood in the right place.</li>
     <li><b>At the end</b>, check your sheet with the answer key and count your ticks.</li>
@@ -180,6 +197,8 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 10px}
     <g fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"><rect x="117" y="163" width="26" height="26"/><rect x="282" y="163" width="26" height="26"/><rect x="487" y="167" width="26" height="26"/></g>
   </svg>
 </section>
+
+<button class="main" id="pipShow" hidden>Show camera</button>
 
 <div class="ov" id="clue" role="dialog" aria-modal="true" aria-labelledby="cq">
   <div class="cl">
@@ -451,7 +470,9 @@ function star(c,x,y,r){c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*
 function drawCam(cv,mode){
   const c=cv.getContext("2d"),w=cv.width,h=cv.height;
   c.save();c.translate(w,0);c.scale(-1,1);if(vid.readyState>=2)c.drawImage(vid,0,0,w,h);c.restore();
-  if(mode==="clue"&&cur&&cur.act)return;
+  if(mode==="clue"&&cur&&cur.act){Cam.faces.forEach(f=>{c.lineWidth=5;c.strokeStyle="#ffcc00";c.strokeRect((f.x-f.w/2)*w,(f.y-f.h/2)*h,f.w*w,f.h*h)});
+    c.fillStyle="rgba(10,26,143,.8)";c.fillRect(0,0,w,Math.max(40,h*.1));c.fillStyle="#ffcc00";c.textAlign="center";c.textBaseline="middle";c.font=`400 ${Math.max(40,h*.1)*.6|0}px Anton,sans-serif`;
+    c.fillText(cur.phase==="walk"?"ACTION!":"Act it out!",w/2,Math.max(40,h*.1)/2);return}
   const n=mode==="clue"&&cur?cur.ch.length:3,shown=mode==="clue"&&cur&&shownP(cur.phase),ans=shown?cur.a:-1;
   const fc=faceCounts(),xs=[0,Cam.div[0]*w,Cam.div[1]*w,w],hh=Math.max(40,h*.1);
   for(let z=0;z<3;z++){const x0=xs[z],zw=xs[z+1]-x0;
@@ -472,12 +493,21 @@ function paint(){
   requestAnimationFrame(paint);if(!Cam.on)return;
   if($("camDlg").classList.contains("on")){drawCam($("setCv"),"setup");camMsg()}
   if($("clue").classList.contains("on")&&cur)drawCam($("clueCv"),"clue");
+  else if(!$("pip").hidden)drawCam($("pipCv"),"board");
 }
+/* the live camera stays on screen beside the board while the class plays */
+let pipOff=false;
+try{pipOff=localStorage.getItem("lcjw-pip")==="off";document.querySelector("main").classList.toggle("big",localStorage.getItem("lcjw-pipbig")==="1")}catch(e){}
+function pipUI(){$("pip").hidden=!Cam.on||pipOff;document.querySelector("main").classList.toggle("cam",!$("pip").hidden);$("pipShow").hidden=!Cam.on||!pipOff;$("pipBig").textContent=document.querySelector("main").classList.contains("big")?"Smaller":"Bigger"}
+$("pipHide").addEventListener("click",()=>{pipOff=true;try{localStorage.setItem("lcjw-pip","off")}catch(e){}pipUI()});
+$("pipShow").addEventListener("click",()=>{pipOff=false;try{localStorage.setItem("lcjw-pip","on")}catch(e){}pipUI()});
+$("pipBig").addEventListener("click",()=>{const b=document.querySelector("main").classList.toggle("big");try{localStorage.setItem("lcjw-pipbig",b?"1":"0")}catch(e){}pipUI()});
 function camMsg(){
   const fc=faceCounts(),t=!Cam.on?"":Cam.state==="loading"?"Loading the face finder...":Cam.state==="failed"?"The face finder could not load (it needs the internet). The camera still shows the class.":Cam.fd?`Faces found: about ${fc[0]+fc[1]+fc[2]} (A ${fc[0]}, B ${fc[1]}, C ${fc[2]}).`:"";
   if($("camMsg").textContent!==t)$("camMsg").textContent=t;
 }
 function status(){
+  pipUI();
   $("camDot").className="dot"+(Cam.ready()?" ok":Cam.on?" half":"");
   $("camTxt").textContent=!Cam.on?"Camera: off":Cam.ready()?"Camera: on":Cam.state==="failed"?"Camera: no face finder":"Camera: loading";
   $("setOff").hidden=Cam.on;$("sStart").textContent=Cam.on?"Restart camera":"Start camera";$("sStop").hidden=!Cam.on;
@@ -490,15 +520,15 @@ async function startCam(){
     Cam.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:Object.assign({width:{ideal:1280},height:{ideal:720}},Cam.device?{deviceId:{exact:Cam.device}}:{})});
     vid.srcObject=Cam.stream;await vid.play();
     const vw=vid.videoWidth||640,vh=vid.videoHeight||480;
-    [$("setCv"),$("clueCv")].forEach((c,i)=>{c.width=i?640:960;c.height=Math.round(c.width*vh/vw);c.parentElement.style.aspectRatio=vw+"/"+vh});
-    Cam.on=true;Cam.hist=[];listCams();loadFaces();
+    [$("setCv"),$("clueCv"),$("pipCv")].forEach((c,i)=>{c.width=i?640:960;c.height=Math.round(c.width*vh/vw);if(i<2)c.parentElement.style.aspectRatio=vw+"/"+vh});
+    Cam.on=true;Cam.hist=[];listCams();loadFaces();try{localStorage.setItem("lcjw-camon","1")}catch(e){}
   }catch(e){
     Cam.on=false;$("setOff").hidden=false;
     $("setOff").textContent=/^(https:|file:)$/.test(location.protocol)||location.hostname==="localhost"?"The camera did not start. Click Allow when Chrome asks, close other apps that use the camera, then press Start camera again.":"The camera cannot start in this page. Open the game website in Chrome and click Allow for the camera.";
   }
   status();
 }
-function stopCam(){if(Cam.stream)Cam.stream.getTracks().forEach(t=>t.stop());Cam.stream=null;Cam.on=false;Cam.faces=[];Cam.hist=[];$("setOff").textContent="The camera is off.";status()}
+function stopCam(){try{localStorage.setItem("lcjw-camon","0")}catch(e){}if(Cam.stream)Cam.stream.getTracks().forEach(t=>t.stop());Cam.stream=null;Cam.on=false;Cam.faces=[];Cam.hist=[];$("setOff").textContent="The camera is off.";status()}
 async function listCams(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==="videoinput");
   $("sDev").innerHTML=`<option value="">Default camera</option>`+d.map((x,i)=>`<option value="${esc(x.deviceId)}"${x.deviceId===Cam.device?" selected":""}>${esc(x.label||"Camera "+(i+1))}</option>`).join('')}catch(e){}}
 function setDiv(i,v){v=Math.min(.92,Math.max(.08,v));if(i===0)v=Math.min(v,Cam.div[1]-.08);else v=Math.max(v,Cam.div[0]+.08);Cam.div[i]=v;$("sD1").value=Math.round(Cam.div[0]*100);$("sD2").value=Math.round(Cam.div[1]*100);savePrefs()}
@@ -553,7 +583,10 @@ addEventListener("keydown",e=>{if(e.key!=="Escape")return;
   for(const id of ["camDlg","setDlg","sheetDlg","keyDlg"])if($(id).classList.contains("on")){$(id).classList.remove("on");status();return}
   if($("clue").classList.contains("on"))closeClue()});
 
-function start(d){S=Object.assign(fresh(),d&&Array.isArray(d.done)?{secs:d.secs||20,wsecs:d.wsecs??30,done:d.done}:{});draw();status()}
+function start(d){S=Object.assign(fresh(),d&&Array.isArray(d.done)?{secs:d.secs||20,wsecs:d.wsecs??30,done:d.done}:{});draw();status();autoCam()}
+/* turn the camera back on by itself when it was on last time and Chrome already allows it */
+async function autoCam(){try{if(Cam.on||localStorage.getItem("lcjw-camon")!=="1")return;
+  const q=await navigator.permissions.query({name:"camera"});if(q.state==="granted")startCam()}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 requestAnimationFrame(paint);
