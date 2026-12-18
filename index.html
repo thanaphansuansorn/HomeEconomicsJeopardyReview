@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lean Canvas Jeopardy: Walk to answer</title>
-<meta name="claude:search" content="A whole-class Jeopardy review game for the six parts of a Lean Canvas. The teacher opens a clue on a blue and gold board, students walk to floor box A, B or C before the timer ends, then the answer and a short reason are revealed and every student writes it on a printable answer sheet. Act-it-out tiles have the class act and write a sentence. The class plays against the teacher, like a TV quiz show.">
+<meta name="claude:search" content="A Jeopardy review game for the six parts of a Lean Canvas, played solo by each student. The teacher opens a clue on a blue and gold board, students walk to floor box A, B or C, and a webcam finds their faces and shows roughly how many stand in each box, just for fun. Then the correct answer appears in the same short form as the printable worksheet, so every student writes it and ticks their own score. Includes an answer key and Final Jeopardy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -13,16 +13,18 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 16px;background:rgba(255,255,255,.15);color:#fff;font-weight:700}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button.main{background:var(--gold);color:#0a1a8f;font-weight:800}
 button[hidden]{display:none}
-input{font:16px Archivo,sans-serif;min-height:44px;border-radius:8px;border:0;padding:6px 10px}
+input,select{font:16px Archivo,sans-serif;min-height:44px;border-radius:8px;border:0;padding:6px 10px}
 h1{font:400 clamp(30px,5vw,52px)/1.05 Anton,sans-serif;margin:0;color:var(--gold);letter-spacing:.5px}
 h1 small{display:block;font:700 clamp(14px,1.6vw,18px)/1.3 Archivo,sans-serif;color:var(--soft);letter-spacing:0}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px clamp(12px,3vw,32px)}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .tools .fj{background:var(--gold);color:#0a1a8f;font-weight:800}
-main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff5a5a;margin-right:8px;vertical-align:1px}
+.dot.ok{background:#2fbf71}.dot.half{background:var(--gold)}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 10px}
 #board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.8vw,10px)}
 .cat{background:var(--tile);text-align:center;font-weight:800;font-size:clamp(12px,1.6vw,20px);padding:12px 4px;border-radius:8px;display:grid;place-items:center;min-height:76px;line-height:1.15;text-transform:uppercase}
 .cat small{display:block;text-transform:none;font-weight:500;color:var(--soft);font-size:clamp(11px,1.1vw,14px);margin-top:4px}
@@ -31,18 +33,12 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
 .tile small{display:block;font:800 clamp(10px,1.2vw,15px)/1.2 Archivo,sans-serif;color:#fff;text-shadow:none;margin-top:4px;text-transform:uppercase}
 .tile.act{background:linear-gradient(160deg,#1730d6,#7a1fd6)}
 .tile.done{background:var(--used);color:rgba(255,255,255,.22);text-shadow:none}
-.tile.done small{color:var(--soft)}.tile.done small.cl{color:#7ee2a8}.tile.done small.te{color:#ff9aa9}
+.tile.done small{color:var(--soft);text-transform:none}
 @media(max-width:600px){.cat{min-height:60px;padding:6px 2px}}
+#prog{text-align:center;color:var(--soft);font-weight:700;margin:14px 0 0}
+#prog b{color:var(--gold)}
 
-#scores{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;max-width:820px;margin:18px auto 0;padding:0 clamp(8px,2vw,24px)}
-.side{background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;text-align:center}
-.side b{display:block;font-size:18px}
-.side .pts{font:400 clamp(36px,5vw,56px)/1.1 Anton,sans-serif;color:var(--gold)}
-.side.lead{border-color:var(--gold)}
-.vs{font:400 28px Anton,sans-serif;color:var(--soft)}
-#lead{text-align:center;color:var(--soft);margin:8px 0 0}
-
-.how{max-width:1240px;margin:22px auto 30px;padding:0 clamp(8px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:center}
+.how{max-width:1240px;margin:18px auto 30px;padding:0 clamp(8px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:center}
 .how ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .how li b{color:var(--gold)}
 .how svg{width:100%;height:auto;display:block}
@@ -53,46 +49,61 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
 .tag{color:var(--gold);font:400 clamp(20px,2.6vw,30px)/1.1 Anton,sans-serif;margin-bottom:10px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 
-.cl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);width:min(1500px,100%);align-items:start}
+.cl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);width:min(1500px,100%);align-items:start}
 @media(max-width:900px){.cl{grid-template-columns:minmax(0,1fr)}}
 .q{font-weight:800;font-size:clamp(24px,3.2vw,44px);line-height:1.2;margin:0}
 .opts{display:grid;gap:10px;margin-top:20px}
 .opt{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;border-left:14px solid var(--z);font-size:clamp(20px,2.3vw,30px);font-weight:700}
 .opt .L{font:400 clamp(30px,3.4vw,46px)/1 Anton,sans-serif;color:var(--z);background:#fff;border-radius:8px;width:1.3em;text-align:center;flex:none}
+.opt span{flex:1}
+.opt em{font-style:normal;font-size:.75em;color:var(--soft);flex:none}
 .opt.right{outline:4px solid var(--gold);background:rgba(255,204,0,.2)}
 .opt.wrong{opacity:.5}
 .opt.say{border-left-color:var(--gold);font-style:italic;justify-content:center}
 .opt.off{opacity:.35}
-.timer{font:400 clamp(60px,9vw,130px)/1 Anton,sans-serif;color:var(--gold);text-align:center}
+.timer{font:400 clamp(54px,8vw,110px)/1 Anton,sans-serif;color:var(--gold);text-align:center}
 .timer.end{color:#ff5a5a}
-.stat{text-align:center;font-weight:800;font-size:clamp(20px,2.2vw,28px);margin:6px 0 4px;min-height:1.4em}
+.stat{text-align:center;font-weight:800;font-size:clamp(19px,2.1vw,26px);margin:4px 0 10px;min-height:1.4em}
 #clue .row{justify-content:center}
-.res{display:none;margin-top:18px;background:var(--gold);color:#0a1a8f;border-radius:14px;padding:14px 20px}
-.res.on{display:block}
-.res .a{font-size:clamp(24px,3vw,38px);font-weight:800;line-height:1.2}
-.res p{margin:6px 0 0;font-size:clamp(17px,1.8vw,22px);font-weight:600}
-.write{display:none;margin-top:14px;background:#fff;color:#111;border-radius:14px;padding:14px 18px;border:3px dashed #0a1a8f}
-.write.on{display:block}
-.write h3{margin:0 0 4px;font-size:clamp(18px,2vw,24px);color:#0a1a8f}
-.write p{margin:4px 0 0;font-size:clamp(18px,2vw,26px);font-weight:700}
-.write .hw{font-style:italic;font-size:clamp(22px,2.6vw,32px);color:#1730d6}
-.count{display:none;margin-top:14px;background:rgba(0,0,0,.25);border-radius:14px;padding:14px 16px}
-.count.on{display:block}
-.count label{display:block;font-weight:800;margin-bottom:8px}
-.num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.num input{width:96px;text-align:center;font-size:24px;font-weight:800}
-.count .out{margin:10px 0 0;font-weight:800;font-size:clamp(18px,1.9vw,24px);color:var(--gold)}
-.count .row button.on{background:var(--gold);color:#0a1a8f}
+.ans{display:none;margin-top:18px;background:#fff;color:#111;border-radius:14px;overflow:hidden}
+.ans.on{display:block}
+.ans .top{background:var(--gold);color:#0a1a8f;padding:12px 18px}
+.ans .top b{display:block;font-size:clamp(15px,1.5vw,18px);text-transform:uppercase}
+.ans .top div{font-size:clamp(26px,3.4vw,44px);font-weight:800;line-height:1.15}
+.ans .why{padding:10px 18px 0;font-size:clamp(17px,1.8vw,22px);font-weight:600}
+.ans .ws{margin:10px 18px 16px;border:3px dashed #0a1a8f;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.ans .ws .sq{font-weight:800;color:#0a1a8f;font-size:clamp(15px,1.5vw,18px);text-transform:uppercase;flex-basis:100%}
+.ans .ws .w{font-size:clamp(24px,3vw,38px);font-weight:800;color:#1730d6}
+.ans .ws .w i{display:inline-block;background:#0a1a8f;color:#fff;font:400 1em/1.1 Anton,sans-serif;font-style:normal;border-radius:6px;padding:0 .3em;margin-right:.3em}
+.ans .ws .tk{margin-left:auto;font-weight:700}
+.bx{display:inline-block;width:1.1em;height:1.1em;border:2px solid currentColor;border-radius:3px;vertical-align:-.15em}
+.camwrap{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.camwrap canvas{width:100%;height:100%;display:block}
+.camoff{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);background:#06103f}
+.camoff[hidden]{display:none}
+.fun{text-align:center;color:var(--soft);font-size:14px;margin:6px 0 0}
+
+#camDlg .box{width:min(1300px,100%);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){#camDlg .box{grid-template-columns:minmax(0,1fr)}}
+#setCv{cursor:ew-resize;touch-action:none}
+#camMsg{font-weight:800;color:var(--gold);margin:10px 0 0;min-height:1.4em}
+.panel{background:rgba(0,0,0,.25);border-radius:14px;padding:16px}
+.panel h3{margin:0 0 8px;font-size:19px;color:var(--gold)}
+.panel ol{margin:0 0 6px;padding-left:1.25em;display:grid;gap:5px;font-size:16px}
+.panel label{display:block;font-weight:700;margin:12px 0 4px}
+.panel input[type=range]{width:100%;accent-color:var(--gold);min-height:32px;padding:0}
+.panel select{width:100%}
+.note{color:var(--soft);font-size:15px}
+.chk{display:flex!important;gap:8px;align-items:center}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--gold)}
 
 #setDlg .box{background:rgba(0,0,0,.3);border-radius:14px;padding:20px;width:min(560px,100%)}
 #setDlg label{display:block;margin:14px 0 6px;font-weight:700}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button.on{background:var(--gold);color:#0a1a8f}
-.note{color:var(--soft);font-size:15px}
 
-#sheetDlg{justify-content:flex-start}
-.sheetbar{align-items:center;justify-content:center;margin:0 0 14px}
-.sheetbar p{margin:0;color:var(--soft)}
+.pbar{align-items:center;justify-content:center;margin:0 0 14px}
+.pbar p{margin:0;color:var(--soft)}
 .paper{background:#fff;color:#111;width:min(1123px,100%);padding:22px 26px;border-radius:6px;font:14px/1.35 Archivo,Arial,sans-serif}
 .paper h2{margin:0;font:400 28px/1.1 Anton,sans-serif;color:#0a1a8f}
 .paper .who{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0;font-weight:700}
@@ -102,21 +113,24 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
 .paper table{width:100%;border-collapse:collapse;table-layout:fixed}
 .paper th,.paper td{border:1.5px solid #111;padding:4px 6px;vertical-align:top;text-align:left}
 .paper th{background:#e8ecff;font-size:13px;text-transform:uppercase}
-.paper th.pt{width:62px;text-align:center}
-.paper td{height:84px;font-size:12px;color:#444}
+.paper th.pt{width:58px}
+.paper td{height:80px;font-size:12px;color:#444}
 .paper td.pt{font:400 22px Anton,sans-serif;color:#0a1a8f;text-align:center;vertical-align:middle}
-.paper td.actrow{height:64px}
-.paper .bx{display:inline-block;width:20px;height:20px;border:1.5px solid #111;border-radius:3px;vertical-align:middle;margin-left:2px}
+.paper td.ar{height:62px}
 .paper .tick{float:right}
-.paper .fjr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
-.paper .fjr div{border:1.5px solid #111;padding:4px 6px;height:58px;font-size:12px}
-.paper .fjr b{display:block;font-size:13px}
+.paper .fjr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px}
+.paper .fjr div{border:1.5px solid #111;padding:4px 6px;height:56px;font-size:12px}
+.paper .fjr b{display:block;font-size:13px;color:#111}
 .paper .foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-weight:800}
+.paper.key td{height:auto;font-size:15px;color:#111}
+.paper.key td i{font:400 18px/1 Anton,sans-serif;font-style:normal;color:#0a1a8f;margin-right:6px}
+.paper.key td.ar{font-size:13px;font-style:italic}
+.paper.key .fjr div{height:auto;font-size:15px;font-weight:700}
 @media print{
   body{background:#fff}
-  body>*:not(#sheetDlg){display:none!important}
-  #sheetDlg{display:block!important;position:static;padding:0;background:#fff;overflow:visible}
-  .sheetbar{display:none!important}
+  body>*:not(.ov.on){display:none!important}
+  .ov.on{display:block!important;position:static;padding:0;background:#fff;overflow:visible}
+  .pbar{display:none!important}
   .paper{width:100%;padding:0;border-radius:0}
   @page{size:A4 landscape;margin:9mm}
 }
@@ -125,9 +139,11 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
 </head>
 <body>
 <header>
-  <h1>Lean Canvas Jeopardy<small>Walk to your box. Write the answer.</small></h1>
+  <h1>Lean Canvas Jeopardy<small>Walk to your box. Write the answer. Score yourself.</small></h1>
   <div class="tools">
-    <button id="sheetBtn">Answer sheet</button>
+    <button id="camBtn"><span class="dot" id="camDot"></span><span id="camTxt">Camera: off</span></button>
+    <button id="sheetBtn">Worksheet</button>
+    <button id="keyBtn">Answer key</button>
     <button class="fj" id="fjBtn">Final Jeopardy</button>
     <button id="setBtn">Settings</button>
     <button id="resetBtn">New game</button>
@@ -135,24 +151,20 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
 </header>
 <main>
   <div id="board" aria-label="Game board"></div>
+  <p id="prog"></p>
 </main>
-<section id="scores" aria-label="Scores">
-  <div class="side" id="sClass"><b>Class</b><div class="pts" id="pClass">0</div></div>
-  <div class="vs">VS</div>
-  <div class="side" id="sTeach"><b>Teacher</b><div class="pts" id="pTeach">0</div></div>
-</section>
-<p id="lead"></p>
 
 <section class="how" aria-label="How to play">
   <ol>
-    <li><b>Teacher</b> opens a tile and reads the clue.</li>
-    <li><b>Walk</b> to box A, B or C before the time ends. Stay in your box. Act-it-out tiles: everybody acts.</li>
-    <li><b>Reveal.</b> The answer and the reason show on the screen.</li>
-    <li><b>Write</b> the correct answer on your answer sheet, in the same square as the tile. Tick the box if you stood in the right place.</li>
-    <li><b>Count.</b> The teacher counts the students in the right box. If <span id="goalTxt">60</span>% or more are right, the class gets the points.</li>
+    <li><b>Everybody plays alone.</b> Each student has a worksheet and a pen.</li>
+    <li><b>Walk</b> to box A, B or C before the time ends. The camera finds your faces, just for fun.</li>
+    <li><b>Reveal.</b> The correct answer shows in the same short words as the worksheet.</li>
+    <li><b>Write</b> it in the square for that tile. Tick the box if you stood in the right place.</li>
+    <li><b>At the end</b>, check your sheet with the answer key and count your ticks.</li>
   </ol>
-  <svg viewBox="0 0 640 250" role="img" aria-label="Floor plan: the screen at the front and three floor boxes, A blue on the left, B green in the middle, C red on the right, with students standing in them.">
-    <rect x="230" y="6" width="180" height="44" rx="6" fill="#fff"/><text x="320" y="35" fill="#0a1a8f" font-family="Archivo" font-weight="800" font-size="17" text-anchor="middle">screen</text>
+  <svg viewBox="0 0 640 250" role="img" aria-label="Floor plan: a camera on the screen at the front looks at three floor boxes, A blue on the left, B green in the middle, C red on the right, with students standing in them.">
+    <rect x="230" y="6" width="180" height="44" rx="6" fill="#fff"/><text x="300" y="35" fill="#0a1a8f" font-family="Archivo" font-weight="800" font-size="17" text-anchor="middle">screen</text>
+    <circle cx="380" cy="28" r="11" fill="#0a1a8f"/><circle cx="380" cy="28" r="5" fill="#ffcc00"/>
     <path d="M60 230 L140 80 H240 L210 230Z" fill="#2f6bff" opacity=".85"/>
     <path d="M235 230 L255 80 H385 L405 230Z" fill="#16a34a" opacity=".85"/>
     <path d="M430 230 L400 80 H500 L580 230Z" fill="#e11d48" opacity=".85"/>
@@ -165,6 +177,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
       <circle cx="370" cy="170" r="9"/><path d="M370 180v22M370 202l-8 12M370 202l8 12M360 190h20"/>
       <circle cx="500" cy="180" r="9"/><path d="M500 190v22M500 212l-8 12M500 212l8 12M490 198h20"/>
     </g>
+    <g fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"><rect x="117" y="163" width="26" height="26"/><rect x="282" y="163" width="26" height="26"/><rect x="487" y="167" width="26" height="26"/></g>
   </svg>
 </section>
 
@@ -174,17 +187,18 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
       <div class="tag" id="ctag"></div>
       <h2 class="q" id="cq"></h2>
       <div class="opts" id="copts"></div>
-      <div class="res" id="cres" aria-live="polite"></div>
+      <div class="ans" id="cans" aria-live="polite"></div>
     </div>
     <div>
       <div class="timer" id="ctime">20</div>
       <div class="stat" id="cstat" aria-live="polite"></div>
-      <div class="write" id="cwrite"></div>
-      <div class="count" id="ccount"></div>
+      <div class="camwrap" id="clueWrap"><canvas id="clueCv" width="640" height="480"></canvas>
+        <div class="camoff" id="clueOff">The camera is off. You can play without it.<br><br><button id="clueCamOn">Turn on the camera</button></div></div>
+      <p class="fun" id="cfun">Face counts are only for fun. They are not scores.</p>
       <div class="row">
         <button class="main" id="bStart">Start</button>
         <button id="bStop" hidden>Time's up</button>
-        <button class="main" id="bReveal" hidden>Reveal answer</button>
+        <button class="main" id="bReveal" hidden>Show the answer</button>
         <button id="bWrite" hidden>Writing time</button>
         <button class="main" id="bNext" hidden>Next card</button>
         <button id="bClose">Back to board</button>
@@ -193,13 +207,44 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
   </div>
 </div>
 
+<div class="ov" id="camDlg" role="dialog" aria-modal="true" aria-labelledby="camh">
+  <div class="box">
+    <div>
+      <div class="tag" id="camh">Camera (for fun)</div>
+      <div class="camwrap"><canvas id="setCv" width="960" height="720" aria-label="Camera view with the three boxes. Drag the yellow lines to move the box edges."></canvas>
+        <div class="camoff" id="setOff">Press “Start camera”. Chrome will ask to use the camera: click Allow.</div></div>
+      <p id="camMsg"></p>
+      <div class="row">
+        <button class="main" id="sStart">Start camera</button>
+        <button id="sStop">Turn camera off</button>
+        <button id="sClose">Done</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Quick setup</h3>
+      <ol>
+        <li>Put the camera on top of the screen, facing the class.</li>
+        <li>Press <b>Start camera</b> and click Allow.</li>
+        <li>Drag the yellow lines so each floor box sits in its own column.</li>
+        <li>Students look at the screen. The camera draws a frame on each face it finds.</li>
+      </ol>
+      <p class="note">The face finder needs the internet the first time it loads. The numbers are rough: faces that are far away, turned or hidden are missed. Nobody is scored by the camera, and nothing is saved or sent anywhere.</p>
+      <label for="sDev">Camera</label>
+      <select id="sDev"><option value="">Default camera</option></select>
+      <label for="sD1">Line between A and B</label>
+      <input type="range" id="sD1" min="8" max="92" value="33">
+      <label for="sD2">Line between B and C</label>
+      <input type="range" id="sD2" min="8" max="92" value="67">
+      <label for="sConf">Find more faces (more mistakes) ↔ fewer faces</label>
+      <input type="range" id="sConf" min="2" max="8" value="4">
+      <label class="chk"><input type="checkbox" id="sFar" checked> Students stand far from the camera (looks closer, a bit slower)</label>
+    </div>
+  </div>
+</div>
+
 <div class="ov" id="setDlg" role="dialog" aria-modal="true" aria-labelledby="sdh">
   <div class="box">
     <div class="tag" id="sdh">Settings</div>
-    <label for="players">Students playing today</label>
-    <div class="num"><button id="plMinus" aria-label="One fewer student">−</button><input type="number" id="players" min="1" max="60" value="30"><button id="plPlus" aria-label="One more student">+</button></div>
-    <label>Class wins the points when this many are right</label>
-    <div class="seg" id="goalSeg"></div>
     <label>Time to walk to a box</label>
     <div class="seg" id="secSeg"></div>
     <label>Time to write the answer</label>
@@ -209,19 +254,26 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 18px}
 </div>
 
 <div class="ov" id="sheetDlg" role="dialog" aria-modal="true" aria-labelledby="shh">
-  <div class="row sheetbar">
-    <button class="main" id="printBtn">Print</button>
-    <button id="sheetClose">Close</button>
-    <p>One sheet per student. A4, landscape.</p>
-  </div>
-  <div class="paper" id="sheet">
+  <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>One sheet per student. A4, landscape.</p></div>
+  <div class="paper">
     <h2 id="shh">Lean Canvas Jeopardy: my answers</h2>
     <div class="who"><span>Name:</span><span class="s">Class:</span><span class="s">No.:</span></div>
-    <p>When the teacher shows the answer, write the letter and the correct answer in the square for that tile. Tick the small box if you stood in the right box.</p>
+    <p>After each question, copy the answer from the screen into the square for that tile: the letter and the short answer. Tick the small box if you stood in the right box.</p>
     <table id="shTable"></table>
-    <p style="margin-top:10px"><b>Final Jeopardy: cloth bag.</b> Write the Lean Canvas box for each card.</p>
+    <p style="margin-top:10px"><b>Final Jeopardy: cloth bag.</b> Write the letter and the Lean Canvas box for each card.</p>
     <div class="fjr" id="shFj"></div>
     <div class="foot"><span>My ticks: ______ / 24</span><span>Teacher check: ______</span></div>
+  </div>
+</div>
+
+<div class="ov" id="keyDlg" role="dialog" aria-modal="true" aria-labelledby="kh">
+  <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>Show this at the end. Students check their worksheet square by square.</p></div>
+  <div class="paper key">
+    <h2 id="kh">Answer key: check your worksheet</h2>
+    <p>Check the letter and the short answer in each square. You get 1 tick for each 100, 200 or 300 question and each Final Jeopardy card where you stood in the right box. Total 24.</p>
+    <table id="kTable"></table>
+    <p style="margin-top:10px"><b>Final Jeopardy: cloth bag.</b></p>
+    <div class="fjr" id="kFj"></div>
   </div>
 </div>
 
@@ -234,31 +286,32 @@ const CATS=[
  {n:"Our Product",q:"What do we sell?"},
  {n:"Where to Sell",q:"Where do we sell it?"},
  {n:"Money",q:"What is the price?"}];
+/* w = the short answer students copy onto the worksheet */
 const CLUES=[
- [ {q:"Students are very thirsty after sport. Is this a problem or a price?",c:["A problem","A price"],a:0,why:"It is something people need help with."},
-   {q:"Plastic bags make a lot of rubbish. Which product solves this problem?",c:["A cloth bag","A pencil","A snack"],a:0,why:"We can use a cloth bag many times."},
-   {q:"Which one is a problem?",c:["The bag is blue.","Students often lose their place in a book.","The price is 20 baht."],a:1,why:"A problem is something people need help with."},
-   {act:1,q:"Act like a thirsty student after football. Show the problem with no words. The class guesses the problem.",say:"The problem is ...",ex:"The problem is students are thirsty."}],
- [ {q:"The Customers box answers this question: Who will ___ it?",c:["buy","make","throw"],a:0,why:"Customers are the people who buy."},
-   {q:"A shop sells pencils next to a school. Who are the main customers?",c:["Students","Fishermen","Babies"],a:0,why:"Students need pencils for school."},
-   {q:"We sell cold drinks on sports day. Who are the best customers?",c:["Players and fans","People at home","Teachers on holiday"],a:0,why:"They are at the sports field and they are thirsty."},
-   {act:1,q:"Act like a chef at a food stall. Call your customers and say who they are.",say:"Hello, students and teachers! Our food is for ...!",ex:"Our food is for students and teachers."}],
- [ {q:"The Special Point box answers this question: Why is it ___?",c:["cheap","special","big"],a:1,why:"It tells why customers choose our product."},
-   {q:"Which is a special point of a cloth bag?",c:["You can use it many times.","It is a bag.","It is in a shop."],a:0,why:"This makes it better than a plastic bag."},
-   {q:"Shop A sells cold water. Shop B sells warm water. It is a hot day. What is Shop A's special point?",c:["Its water is cold.","Its water is warm.","It is a shop."],a:0,why:"On a hot day, people want cold water."},
-   {act:1,q:"Act like a TV seller. Sell a cloth bag in 30 seconds. Say one special point.",say:"Buy it now! It is special because ...",ex:"It is special because you can use it many times."}],
- [ {q:"The Our Product box answers this question: What do we ___?",c:["sell","eat","watch"],a:0,why:"It names the thing we sell."},
-   {q:"Students often lose their place in a book. What product can we sell?",c:["A bookmark","A spoon","A hat"],a:0,why:"A bookmark keeps your page."},
-   {q:"Which one is a product, not a customer?",c:["Students","A snack","Parents"],a:1,why:"Students and parents are people who buy. A snack is the thing we sell."},
-   {act:1,q:"Make a product with your bodies: a bookmark, a bottle of water or a bag. The class guesses the product.",say:"Your product is ...",ex:"Your product is a bookmark."}],
- [ {q:"Which one is a place to sell snacks at school?",c:["The school fair","The exam room","The toilet"],a:0,why:"Many people come to buy things at a school fair."},
-   {q:"Where is the best place to sell cold drinks on sports day?",c:["Next to the sports field","In the library","At the bank"],a:0,why:"The thirsty customers are there."},
-   {q:"Which is a way to sell online?",c:["A class LINE group","A school gate","A market"],a:0,why:"LINE is online. The gate and the market are places."},
-   {act:1,q:"Act like sellers at a school fair. Call people to your shop.",say:"Come to our shop at ...! We also sell on ...!",ex:"Come to our shop at the school fair! We also sell on LINE!"}],
- [ {q:"A bottle of water costs 10 baht. Which box is this?",c:["Customers","Money","Problem"],a:1,why:"The price goes in the Money box."},
-   {q:"A bookmark costs 3 baht to make. Which is a fair price?",c:["1 baht","5 baht","100 baht"],a:1,why:"5 baht pays the cost and gives a small profit. It is fair."},
-   {q:"We sell 10 bookmarks. Each bookmark is 5 baht. How much money do we get?",c:["15 baht","50 baht","105 baht"],a:1,why:"10 x 5 = 50 baht."},
-   {act:1,q:"Act like a shopkeeper and a customer. Buy a snack. Say the price and give the change.",say:"It is ... baht. Here is ... baht. Your change is ... baht.",ex:"It is 15 baht. Here is 20 baht. Your change is 5 baht."}]];
+ [ {q:"Students are very thirsty after sport. Is this a problem or a price?",c:["A problem","A price"],a:0,w:"a problem",why:"It is something people need help with."},
+   {q:"Plastic bags make a lot of rubbish. Which product solves this problem?",c:["A cloth bag","A pencil","A snack"],a:0,w:"a cloth bag",why:"We can use a cloth bag many times."},
+   {q:"Which one is a problem?",c:["The bag is blue.","Students often lose their place in a book.","The price is 20 baht."],a:1,w:"lose their place in a book",why:"A problem is something people need help with."},
+   {act:1,q:"Act like a thirsty student after football. Show the problem with no words. The class guesses the problem.",say:"The problem is ...",w:"The problem is: students are thirsty."}],
+ [ {q:"The Customers box answers this question: Who will ___ it?",c:["buy","make","throw"],a:0,w:"buy",why:"Customers are the people who buy."},
+   {q:"A shop sells pencils next to a school. Who are the main customers?",c:["Students","Fishermen","Babies"],a:0,w:"students",why:"Students need pencils for school."},
+   {q:"We sell cold drinks on sports day. Who are the best customers?",c:["Players and fans","People at home","Teachers on holiday"],a:0,w:"players and fans",why:"They are at the sports field and they are thirsty."},
+   {act:1,q:"Act like a chef at a food stall. Call your customers and say who they are.",say:"Hello, students and teachers! Our food is for ...!",w:"Our food is for students and teachers."}],
+ [ {q:"The Special Point box answers this question: Why is it ___?",c:["cheap","special","big"],a:1,w:"special",why:"It tells why customers choose our product."},
+   {q:"Which is a special point of a cloth bag?",c:["You can use it many times.","It is a bag.","It is in a shop."],a:0,w:"use it many times",why:"This makes it better than a plastic bag."},
+   {q:"Shop A sells cold water. Shop B sells warm water. It is a hot day. What is Shop A's special point?",c:["Its water is cold.","Its water is warm.","It is a shop."],a:0,w:"its water is cold",why:"On a hot day, people want cold water."},
+   {act:1,q:"Act like a TV seller. Sell a cloth bag in 30 seconds. Say one special point.",say:"Buy it now! It is special because ...",w:"It is special because you can use it many times."}],
+ [ {q:"The Our Product box answers this question: What do we ___?",c:["sell","eat","watch"],a:0,w:"sell",why:"It names the thing we sell."},
+   {q:"Students often lose their place in a book. What product can we sell?",c:["A bookmark","A spoon","A hat"],a:0,w:"a bookmark",why:"A bookmark keeps your page."},
+   {q:"Which one is a product, not a customer?",c:["Students","A snack","Parents"],a:1,w:"a snack",why:"Students and parents are people who buy. A snack is the thing we sell."},
+   {act:1,q:"Make a product with your bodies: a bookmark, a bottle of water or a bag. The class guesses the product.",say:"Your product is ...",w:"Your product is a bookmark."}],
+ [ {q:"Which one is a place to sell snacks at school?",c:["The school fair","The exam room","The toilet"],a:0,w:"the school fair",why:"Many people come to buy things at a school fair."},
+   {q:"Where is the best place to sell cold drinks on sports day?",c:["Next to the sports field","In the library","At the bank"],a:0,w:"next to the sports field",why:"The thirsty customers are there."},
+   {q:"Which is a way to sell online?",c:["A class LINE group","A school gate","A market"],a:0,w:"a class LINE group",why:"LINE is online. The gate and the market are places."},
+   {act:1,q:"Act like sellers at a school fair. Call people to your shop.",say:"Come to our shop at ...! We also sell on ...!",w:"Come to our shop at the school fair!"}],
+ [ {q:"A bottle of water costs 10 baht. Which box is this?",c:["Customers","Money","Problem"],a:1,w:"Money",why:"The price goes in the Money box."},
+   {q:"A bookmark costs 3 baht to make. Which is a fair price?",c:["1 baht","5 baht","100 baht"],a:1,w:"5 baht",why:"5 baht pays the cost and gives a small profit. It is fair."},
+   {q:"We sell 10 bookmarks. Each bookmark is 5 baht. How much money do we get?",c:["15 baht","50 baht","105 baht"],a:1,w:"50 baht",why:"10 x 5 = 50 baht."},
+   {act:1,q:"Act like a shopkeeper and a customer. Buy a snack. Say the price and give the change.",say:"It is ... baht. Here is ... baht. Your change is ... baht.",w:"It is 15 baht. Your change is 5 baht."}]];
 /* Final Jeopardy: the six cloth-bag cards from the print pack, one walk each */
 const FJ=[
  {t:"A cloth bag with a fun picture.",c:["Problem","Our Product","Money"],a:1,why:"It is the thing we sell."},
@@ -270,93 +323,66 @@ const FJ=[
 const PTS=[100,200,300,400],ZN=["A","B","C"],ZC=["#2f6bff","#16a34a","#e11d48"],ACT_SECS=30;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let S,cur=null,tm=null,left=0;
-const fresh=()=>({players:30,goal:60,secs:20,wsecs:30,res:{},done:[]});
+const fresh=()=>({secs:20,wsecs:30,done:[]});
 
-/* ---------- board and scores ---------- */
+/* ---------- board ---------- */
 function draw(){
   let h=CATS.map(c=>`<div class="cat"><div>${c.n}<small>${c.q}</small></div></div>`).join('');
-  for(let r=0;r<PTS.length;r++)for(let c=0;c<6;c++){const k=c+"-"+r,d=S.done.includes(k),rs=S.res[k];
-    const lab=d&&rs?(rs.who==="class"?`<small class="cl">Class +${rs.pts}</small>`:rs.who==="teacher"?`<small class="te">Teacher +${rs.pts}</small>`:"<small>Done</small>"):(r===3?"<small>Act it out</small>":"");
-    h+=`<button class="tile${r===3?" act":""}${d?" done":""}" data-k="${k}" aria-label="${CATS[c].n} for ${PTS[r]}${r===3?", act it out":""}${d?", used":""}">${PTS[r]}${lab}</button>`}
-  $("board").innerHTML=h;$("goalTxt").textContent=S.goal;
-}
-function scores(){
-  let c=0,t=0;Object.values(S.res).forEach(r=>{if(r.who==="class")c+=r.pts;if(r.who==="teacher")t+=r.pts});
-  $("pClass").textContent=c;$("pTeach").textContent=t;
-  $("sClass").classList.toggle("lead",c>t);$("sTeach").classList.toggle("lead",t>c);
-  $("lead").textContent=c===t?(c?"It is a tie!":"Win points as a class. Beat the teacher!"):c>t?`The class is winning by ${c-t} points.`:`The teacher is winning by ${t-c} points.`;
+  for(let r=0;r<PTS.length;r++)for(let c=0;c<6;c++){const k=c+"-"+r,d=S.done.includes(k);
+    h+=`<button class="tile${r===3?" act":""}${d?" done":""}" data-k="${k}" aria-label="${CATS[c].n} for ${PTS[r]}${r===3?", act it out":""}${d?", done":""}">${PTS[r]}${d?"<small>Done</small>":r===3?"<small>Act it out</small>":""}</button>`}
+  $("board").innerHTML=h;
+  const n=S.done.filter(k=>!k.startsWith("fj-")).length,f=S.done.filter(k=>k.startsWith("fj-")).length;
+  $("prog").innerHTML=`Questions done: <b>${n}</b> of 24 · Final Jeopardy cards: <b>${f}</b> of 6`;
 }
 
 /* ---------- clues ---------- */
 function clueAt(k){
   if(k.startsWith("fj-")){const i=+k.slice(3),f=FJ[i];
-    return {k,fj:i,where:`Final Jeopardy, card ${i+1}`,tag:`Final Jeopardy · Card ${i+1} of 6 · 100`,q:`Cloth bag, card ${i+1}: “${f.t}” Which Lean Canvas box?`,ch:f.c,a:f.a,why:f.why,pts:100}}
-  const [c,r]=k.split("-").map(Number),x=CLUES[c][r],where=`${CATS[c].n} · ${PTS[r]}`;
-  return x.act?{k,act:true,where,tag:`${where} · Act it out!`,q:x.q,say:x.say,ex:x.ex,pts:PTS[r]}
-             :{k,where,tag:where,q:x.q,ch:x.c,a:x.a,why:x.why,pts:PTS[r]};
+    return {k,fj:i,sq:`Final Jeopardy · Card ${i+1}`,tag:`Final Jeopardy · Card ${i+1} of 6`,q:`Cloth bag, card ${i+1}: “${f.t}” Which Lean Canvas box?`,ch:f.c,a:f.a,w:f.c[f.a],why:f.why}}
+  const [c,r]=k.split("-").map(Number),x=CLUES[c][r],sq=`${CATS[c].n} · ${PTS[r]}`;
+  return x.act?{k,act:true,sq,tag:`${sq} · Act it out!`,q:x.q,say:x.say,w:x.w}:{k,sq,tag:sq,q:x.q,ch:x.c,a:x.a,w:x.w,why:x.why};
 }
 function openClue(k){
   stopT();
-  cur=Object.assign(clueAt(k),{phase:"ready",right:null});
-  cur.secs=cur.act?ACT_SECS:S.secs;
+  cur=Object.assign(clueAt(k),{phase:"ready"});cur.secs=cur.act?ACT_SECS:S.secs;
   $("clue").classList.add("on");render();$("bStart").focus();
 }
 function setPhase(p){cur.phase=p;render()}
+const shownP=p=>p==="shown"||p==="writing"||p==="written";
 function render(){
-  const x=cur;if(!x)return;const ph=x.phase,shown=ph==="shown"||ph==="writing"||ph==="written";
+  const x=cur;if(!x)return;const ph=x.phase,shown=shownP(ph),fc=Cam.ready()&&!x.act?faceCounts():null;
   $("ctag").textContent=x.tag;$("cq").textContent=x.q;
   $("copts").innerHTML=x.act?`<div class="opt say"><span>Say: “${esc(x.say)}”</span></div>`
-    :ZN.map((L,j)=>j>=x.ch.length?`<div class="opt off" style="--z:${ZC[j]}"><b class="L">${L}</b><span>No answer here. Do not stand in box ${L}.</span></div>`
-      :`<div class="opt${shown?(j===x.a?" right":" wrong"):""}" style="--z:${ZC[j]}"><b class="L">${L}</b><span>${esc(x.ch[j])}</span></div>`).join('');
-  const T=$("ctime");
-  T.textContent=ph==="ready"?x.secs:(ph==="walk"||ph==="writing")?Math.max(left,0):ph==="stay"?"Time!":ph==="written"?"Done!":"";
-  T.classList.toggle("end",ph==="stay");T.hidden=ph==="shown";
+    :ZN.map((L,j)=>j>=x.ch.length?`<div class="opt off" style="--z:${ZC[j]}"><b class="L">${L}</b><span>No answer here.</span></div>`
+      :`<div class="opt${shown?(j===x.a?" right":" wrong"):""}" style="--z:${ZC[j]}"><b class="L">${L}</b><span>${esc(x.ch[j])}</span>${fc&&ph!=="ready"?`<em>about ${fc[j]} ${fc[j]===1?"face":"faces"}</em>`:""}</div>`).join('');
+  const T=$("ctime");T.hidden=shown&&ph!=="writing"&&ph!=="written";
+  T.textContent=ph==="ready"?x.secs:(ph==="walk"||ph==="writing")?Math.max(left,0):ph==="stay"?"Time!":"Pens down";
+  T.classList.toggle("end",ph==="stay"||ph==="written");
   $("cstat").textContent=x.act
-    ?({ready:"Everybody stands up. Get ready to act!",walk:"Act now! Say the sentence.",stay:"Time! Sit down.",shown:"Write the sentence on your sheet.",writing:"Write the sentence on your sheet.",written:"Pens down."}[ph])
-    :({ready:`Press Start. Walk to box A${x.ch.length>2?", B or C":" or B"}.`,walk:"Walk to your box now!",stay:"Time! Stay in your box.",shown:"Write the answer on your sheet.",writing:"Write the answer on your sheet.",written:"Pens down. Go back to your seat."}[ph]);
+    ?({ready:"Everybody stands up. Get ready to act!",walk:"Act now! Say the sentence.",stay:"Time! Sit down.",shown:"Copy the sentence onto your worksheet.",writing:"Copy the sentence onto your worksheet.",written:""}[ph])
+    :({ready:`Press Start. Walk to box A${x.ch.length>2?", B or C":" or B"}.`,walk:"Walk to your box now!",stay:"Time! Stay in your box and look at the camera.",shown:"Copy the answer onto your worksheet.",writing:"Copy the answer onto your worksheet.",written:"Go back to your seat."}[ph]);
   $("bStart").hidden=ph!=="ready";$("bStart").textContent=`Start ${x.secs} seconds`;
   $("bStop").hidden=ph!=="walk"&&ph!=="writing";
-  $("bReveal").hidden=ph!=="stay";$("bReveal").textContent=x.act?"Show the sentence":"Reveal answer";
+  $("bReveal").hidden=ph!=="stay";$("bReveal").textContent=x.act?"Show the sentence":"Show the answer";
   $("bWrite").hidden=!(ph==="shown"&&S.wsecs>0);$("bWrite").textContent=`Writing time ${S.wsecs} seconds`;
   $("bNext").hidden=!(x.fj!=null&&shown);$("bNext").textContent=x.fj===5?"Finish":"Next card";
-  // answer and reason
-  const R=$("cres");R.classList.toggle("on",shown);
-  R.innerHTML=!shown?"":x.act?`<div class="a">Example: “${esc(x.ex)}”</div><p>Every good sentence gets a tick.</p>`
-    :`<div class="a">${ZN[x.a]}) ${esc(x.ch[x.a])}</div><p>${esc(x.why)}</p>`;
-  // write on paper
-  const Wr=$("cwrite");Wr.classList.toggle("on",shown);
-  Wr.innerHTML=!shown?"":`<h3>Write on your answer sheet</h3><p>Square: <b>${esc(x.where)}</b></p>`+
-    (x.act?`<p class="hw">${esc(x.ex)}</p><p>Write your own sentence. Tick if you said it.</p>`
-          :`<p class="hw">${ZN[x.a]}) ${esc(x.ch[x.a])}</p><p>Tick the box if you stood in box ${ZN[x.a]}.</p>`);
-  renderCount();
+  $("clueOff").hidden=Cam.on;$("cfun").hidden=!Cam.on||!!x.act;
+  const A=$("cans");A.classList.toggle("on",shown);
+  A.innerHTML=!shown?"":x.act
+    ?`<div class="top"><b>Example sentence</b><div>“${esc(x.w)}”</div></div>
+      <div class="ws"><span class="sq">Worksheet square: ${esc(x.sq)}</span><span class="w">${esc(x.w)}</span><span class="tk">Or write your own sentence.</span></div>`
+    :`<div class="top"><b>Correct answer</b><div>${ZN[x.a]}) ${esc(x.ch[x.a])}</div></div><div class="why">${esc(x.why)}</div>
+      <div class="ws"><span class="sq">Write in square: ${esc(x.sq)}</span><span class="w"><i>${ZN[x.a]}</i>${esc(x.w)}</span><span class="tk">Stood in box ${ZN[x.a]}? Tick <span class="bx"></span></span></div>`;
 }
-function judge(){
-  const x=cur,rs=S.res[x.k];if(rs&&rs.manual)return rs.who;
-  if(x.act||x.right==null)return "none";
-  return Math.round(x.right/S.players*100)>=S.goal?"class":"teacher";
-}
-function renderCount(){
-  const x=cur,el=$("ccount"),shown=x.phase==="shown"||x.phase==="writing"||x.phase==="written";el.classList.toggle("on",shown);
-  if(!shown){el.innerHTML="";return}
-  const who=judge(),p=x.right==null?null:Math.round(x.right/S.players*100);
-  const give=who==="class"?`Class gets ${x.pts} points!`:who==="teacher"?`Teacher gets ${x.pts} points.`:x.act?"Did the class act well? Choose below.":"Count the students in the right box.";
-  el.innerHTML=(x.act?"":`<label for="rightN">How many students stood in box ${ZN[x.a]}?</label>
-    <div class="num"><button data-d="-5" aria-label="5 fewer">−5</button><button data-d="-1" aria-label="One fewer">−</button><input type="number" id="rightN" min="0" max="${S.players}" value="${x.right??""}" placeholder="?"><button data-d="1" aria-label="One more">+</button><button data-d="5" aria-label="5 more">+5</button><span>of ${S.players}</span></div>`)+
-    `<p class="out">${p!=null&&!x.act?`${x.right} of ${S.players} right (${p}%). Goal: ${S.goal}%. `:""}${give}</p>
-    <div class="row">Points to: ${["class","teacher","none"].map(w=>`<button data-who="${w}" class="${who===w?"on":""}">${w==="class"?"Class":w==="teacher"?"Teacher":"Nobody"}</button>`).join('')}</div>`;
-}
-function award(manual){
-  const who=judge();S.res[cur.k]={who,pts:cur.pts,manual:!!(manual||(S.res[cur.k]&&S.res[cur.k].manual))};scores();
-}
-function setRight(v){if(!cur)return;cur.right=Math.min(S.players,Math.max(0,Math.round(v)));if(S.res[cur.k])S.res[cur.k].manual=false;award();renderCount();const i=$("rightN");if(i){i.focus()}}
 function run(secs,onEnd){stopT();left=secs;$("ctime").textContent=left;
-  tm=setInterval(()=>{left--;if(left>0&&left<=3)beep(880,.12);if(left<=0){stopT();beep(220,.6);onEnd()}else $("ctime").textContent=left},1000)}
+  tm=setInterval(()=>{left--;if(left>0&&left<=3)beep(880,.12);if(left<=0){stopT();beep(220,.6);onEnd()}else{$("ctime").textContent=left;if(cur&&cur.phase==="walk")render()}},1000)}
 function stopT(){clearInterval(tm);tm=null}
 function startWalk(){if(!cur)return;beep(660,.15);setPhase("walk");run(cur.secs,()=>setPhase("stay"))}
-function reveal(){if(!cur)return;stopT();setPhase("shown");if(!S.done.includes(cur.k))S.done.push(cur.k);award();beep(990,.2)}
+function reveal(){if(!cur)return;stopT();setPhase("shown");if(!S.done.includes(cur.k))S.done.push(cur.k);beep(990,.2)}
 function startWrite(){if(!cur)return;setPhase("writing");run(S.wsecs,()=>setPhase("written"))}
-function closeClue(){stopT();cur=null;$("clue").classList.remove("on");draw();scores()}
+function closeClue(){stopT();cur=null;$("clue").classList.remove("on");draw()}
 
 $("board").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b&&!b.classList.contains("done"))openClue(b.dataset.k)});
 $("bStart").addEventListener("click",startWalk);
@@ -365,10 +391,6 @@ $("bReveal").addEventListener("click",reveal);
 $("bWrite").addEventListener("click",startWrite);
 $("bClose").addEventListener("click",closeClue);
 $("bNext").addEventListener("click",()=>{if(!cur)return;const i=cur.fj;if(i<5)openClue("fj-"+(i+1));else closeClue()});
-$("ccount").addEventListener("click",e=>{if(!cur)return;const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.d)setRight((cur.right??0)+ +b.dataset.d);
-  else if(b.dataset.who){S.res[cur.k]={who:b.dataset.who,pts:cur.pts,manual:true};scores();renderCount()}});
-$("ccount").addEventListener("change",e=>{if(e.target.id==="rightN"&&e.target.value!=="")setRight(+e.target.value)});
 $("fjBtn").addEventListener("click",()=>{const i=FJ.findIndex((_,i)=>!S.done.includes("fj-"+i));openClue("fj-"+(i<0?0:i))});
 
 /* ---------- sound ---------- */
@@ -377,29 +399,146 @@ function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContex
   o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);
   o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 
-/* ---------- answer sheet ---------- */
-function sheet(){
-  $("shTable").innerHTML=`<tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}</th>`).join('')}</tr>`+
-    PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CATS.map(()=>r===3?`<td class="actrow">My sentence:</td>`:`<td>Letter: ___<span class="tick">Right box <span class="bx"></span></span></td>`).join('')}</tr>`).join('');
-  $("shFj").innerHTML=FJ.map((f,i)=>`<div><b>Card ${i+1}</b>Box: <span class="tick"><span class="bx"></span></span></div>`).join('');
+/* ---------- camera: face finder, for fun only ---------- */
+const FD="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/";
+const vid=document.createElement("video");vid.playsInline=true;vid.muted=true;
+const Cam={on:false,stream:null,div:[1/3,2/3],device:"",conf:4,far:true,fd:null,state:"",faces:[],hist:[],ready(){return this.on&&!!this.fd}};
+try{const p=JSON.parse(localStorage.getItem("lcjw-face")||"{}");if(Array.isArray(p.div)&&p.div.length===2)Cam.div=p.div;if(p.device)Cam.device=p.device;if(p.conf)Cam.conf=+p.conf;if(p.far===false)Cam.far=false}catch(e){}
+function savePrefs(){try{localStorage.setItem("lcjw-face",JSON.stringify({div:Cam.div,device:Cam.device,conf:Cam.conf,far:Cam.far}))}catch(e){}}
+const zoneOf=fx=>fx<Cam.div[0]?0:fx<Cam.div[1]?1:2;
+function faceCounts(){const h=Cam.hist;if(!h.length)return [0,0,0];return [0,1,2].map(z=>{const v=h.map(c=>c[z]).sort((a,b)=>a-b);return v[v.length>>1]})}
+function addScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.crossOrigin="anonymous";s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s)})}
+async function loadFaces(){
+  if(Cam.fd||Cam.state==="loading")return;Cam.state="loading";status();
+  try{
+    if(!window.FaceDetection)await addScript(FD+"face_detection.js");
+    const fd=new FaceDetection({locateFile:f=>FD+f});
+    fd.setOptions({model:"full",minDetectionConfidence:Cam.conf/10});
+    fd.onResults(r=>{got=r.detections||[]});
+    await fd.initialize();Cam.fd=fd;Cam.state="ready";faceLoop();
+  }catch(e){Cam.state="failed"}
+  status();
 }
-$("sheetBtn").addEventListener("click",()=>{sheet();$("sheetDlg").classList.add("on");$("printBtn").focus()});
-$("printBtn").addEventListener("click",()=>{try{window.print()}catch(e){}});
-$("sheetClose").addEventListener("click",()=>$("sheetDlg").classList.remove("on"));
+/* Faces at the back of a room are tiny, so the frame is also scanned in overlapping squares */
+const crop=document.createElement("canvas"),kx=crop.getContext("2d"),CS=480;crop.width=crop.height=CS;
+let got=[];
+function tiles(vw,vh){
+  const t=[[0,0,vw,vh]];if(!Cam.far)return t;
+  const s=Math.round(Math.min(vw,vh)*.55),st=Math.round(s*.7);
+  for(let y=0;;y+=st){const yy=Math.min(y,vh-s);for(let x=0;;x+=st){const xx=Math.min(x,vw-s);t.push([xx,yy,s,s]);if(xx>=vw-s)break}if(yy>=vh-s)break}
+  return t;
+}
+async function detectAll(){
+  const vw=vid.videoWidth,vh=vid.videoHeight,all=[];
+  for(const [sx,sy,sw,sh] of tiles(vw,vh)){
+    const k=CS/Math.max(sw,sh),dw=sw*k,dh=sh*k,dx=(CS-dw)/2,dy=(CS-dh)/2;
+    kx.fillStyle="#000";kx.fillRect(0,0,CS,CS);kx.drawImage(vid,sx,sy,sw,sh,dx,dy,dw,dh);
+    got=[];await Cam.fd.send({image:crop});
+    got.forEach(d=>{const b=d.boundingBox;all.push({x:(sx+(b.xCenter*CS-dx)/k)/vw,y:(sy+(b.yCenter*CS-dy)/k)/vh,w:b.width*CS/k/vw,h:b.height*CS/k/vh})});
+  }
+  const out=[];all.sort((a,b)=>b.w-a.w).forEach(f=>{if(!out.some(o=>Math.abs(o.x-f.x)<Math.max(o.w,f.w)*.6&&Math.abs(o.y-f.y)<Math.max(o.h,f.h)*.6))out.push(f)});
+  return out;
+}
+async function faceLoop(){
+  while(Cam.fd){
+    if(Cam.on&&vid.readyState>=2){try{const c=[0,0,0];
+      Cam.faces=(await detectAll()).map(f=>{const x=1-f.x,z=zoneOf(x);c[z]++;return {x,y:f.y,w:f.w,h:f.h,z}});
+      Cam.hist.push(c);if(Cam.hist.length>5)Cam.hist.shift()}catch(e){}}
+    await sleep(150);
+  }
+}
+function star(c,x,y,r){c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill();c.stroke()}
+function drawCam(cv,mode){
+  const c=cv.getContext("2d"),w=cv.width,h=cv.height;
+  c.save();c.translate(w,0);c.scale(-1,1);if(vid.readyState>=2)c.drawImage(vid,0,0,w,h);c.restore();
+  if(mode==="clue"&&cur&&cur.act)return;
+  const n=mode==="clue"&&cur?cur.ch.length:3,shown=mode==="clue"&&cur&&shownP(cur.phase),ans=shown?cur.a:-1;
+  const fc=faceCounts(),xs=[0,Cam.div[0]*w,Cam.div[1]*w,w],hh=Math.max(40,h*.1);
+  for(let z=0;z<3;z++){const x0=xs[z],zw=xs[z+1]-x0;
+    if(z>=n||(shown&&z!==ans)){c.fillStyle="rgba(0,0,0,.5)";c.fillRect(x0,0,zw,h)}
+    if(shown&&z===ans){c.strokeStyle="#ffcc00";c.lineWidth=10;c.strokeRect(x0+5,5,zw-10,h-10)}
+    c.fillStyle=z>=n?"rgba(60,60,60,.85)":ZC[z];c.fillRect(x0+3,3,zw-6,hh);
+    c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";c.font=`400 ${hh*.6|0}px Anton,sans-serif`;
+    c.fillText(z>=n?"–":ZN[z]+(Cam.fd?`  about ${fc[z]}`:""),x0+zw/2,3+hh/2)}
+  Cam.faces.forEach(f=>{if(f.z>=n)return;const x=(f.x-f.w/2)*w,y=(f.y-f.h/2)*h,fw=f.w*w,fh=f.h*h,win=shown&&f.z===ans;
+    c.lineWidth=win?6:4;c.strokeStyle=win?"#ffcc00":ZC[f.z];c.strokeRect(x,y,fw,fh);
+    if(win){c.fillStyle="#ffcc00";c.strokeStyle="#0a1a8f";c.lineWidth=2;star(c,x+fw/2,y-fh*.45,Math.max(10,fw*.35))}
+    else if(!shown){c.fillStyle=ZC[f.z];c.font=`400 ${Math.max(16,fh*.5)|0}px Anton,sans-serif`;c.fillText(ZN[f.z],x+fw/2,y-Math.max(12,fh*.3))}});
+  c.strokeStyle="#ffcc00";c.lineWidth=mode==="setup"?6:3;
+  [1,2].forEach(i=>{c.beginPath();c.moveTo(xs[i],0);c.lineTo(xs[i],h);c.stroke();
+    if(mode==="setup"){c.fillStyle="#ffcc00";c.beginPath();c.arc(xs[i],h/2,16,0,7);c.fill()}});
+}
+function paint(){
+  requestAnimationFrame(paint);if(!Cam.on)return;
+  if($("camDlg").classList.contains("on")){drawCam($("setCv"),"setup");camMsg()}
+  if($("clue").classList.contains("on")&&cur)drawCam($("clueCv"),"clue");
+}
+function camMsg(){
+  const fc=faceCounts(),t=!Cam.on?"":Cam.state==="loading"?"Loading the face finder...":Cam.state==="failed"?"The face finder could not load (it needs the internet). The camera still shows the class.":Cam.fd?`Faces found: about ${fc[0]+fc[1]+fc[2]} (A ${fc[0]}, B ${fc[1]}, C ${fc[2]}).`:"";
+  if($("camMsg").textContent!==t)$("camMsg").textContent=t;
+}
+function status(){
+  $("camDot").className="dot"+(Cam.ready()?" ok":Cam.on?" half":"");
+  $("camTxt").textContent=!Cam.on?"Camera: off":Cam.ready()?"Camera: on":Cam.state==="failed"?"Camera: no face finder":"Camera: loading";
+  $("setOff").hidden=Cam.on;$("sStart").textContent=Cam.on?"Restart camera":"Start camera";$("sStop").hidden=!Cam.on;
+  camMsg();if(cur)render();
+}
+async function startCam(){
+  try{
+    if(Cam.stream)Cam.stream.getTracks().forEach(t=>t.stop());
+    Cam.on=false;$("setOff").hidden=false;$("setOff").textContent="Starting the camera...";
+    Cam.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:Object.assign({width:{ideal:1280},height:{ideal:720}},Cam.device?{deviceId:{exact:Cam.device}}:{})});
+    vid.srcObject=Cam.stream;await vid.play();
+    const vw=vid.videoWidth||640,vh=vid.videoHeight||480;
+    [$("setCv"),$("clueCv")].forEach((c,i)=>{c.width=i?640:960;c.height=Math.round(c.width*vh/vw);c.parentElement.style.aspectRatio=vw+"/"+vh});
+    Cam.on=true;Cam.hist=[];listCams();loadFaces();
+  }catch(e){
+    Cam.on=false;$("setOff").hidden=false;
+    $("setOff").textContent=/^(https:|file:)$/.test(location.protocol)||location.hostname==="localhost"?"The camera did not start. Click Allow when Chrome asks, close other apps that use the camera, then press Start camera again.":"The camera cannot start in this page. Open the game website in Chrome and click Allow for the camera.";
+  }
+  status();
+}
+function stopCam(){if(Cam.stream)Cam.stream.getTracks().forEach(t=>t.stop());Cam.stream=null;Cam.on=false;Cam.faces=[];Cam.hist=[];$("setOff").textContent="The camera is off.";status()}
+async function listCams(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==="videoinput");
+  $("sDev").innerHTML=`<option value="">Default camera</option>`+d.map((x,i)=>`<option value="${esc(x.deviceId)}"${x.deviceId===Cam.device?" selected":""}>${esc(x.label||"Camera "+(i+1))}</option>`).join('')}catch(e){}}
+function setDiv(i,v){v=Math.min(.92,Math.max(.08,v));if(i===0)v=Math.min(v,Cam.div[1]-.08);else v=Math.max(v,Cam.div[0]+.08);Cam.div[i]=v;$("sD1").value=Math.round(Cam.div[0]*100);$("sD2").value=Math.round(Cam.div[1]*100);savePrefs()}
+function openCam(){$("camDlg").classList.add("on");$("sD1").value=Math.round(Cam.div[0]*100);$("sD2").value=Math.round(Cam.div[1]*100);$("sConf").value=Cam.conf;$("sFar").checked=Cam.far;status();(Cam.on?$("sClose"):$("sStart")).focus()}
+$("camBtn").addEventListener("click",openCam);
+$("clueCamOn").addEventListener("click",openCam);
+$("sStart").addEventListener("click",startCam);
+$("sStop").addEventListener("click",stopCam);
+$("sClose").addEventListener("click",()=>{$("camDlg").classList.remove("on");status()});
+$("sDev").addEventListener("change",e=>{Cam.device=e.target.value;savePrefs();startCam()});
+$("sD1").addEventListener("input",e=>setDiv(0,e.target.value/100));
+$("sD2").addEventListener("input",e=>setDiv(1,e.target.value/100));
+$("sConf").addEventListener("change",e=>{Cam.conf=+e.target.value;savePrefs();if(Cam.fd)Cam.fd.setOptions({minDetectionConfidence:Cam.conf/10})});
+$("sFar").addEventListener("change",e=>{Cam.far=e.target.checked;savePrefs()});
+let drag=-1;
+$("setCv").addEventListener("pointerdown",e=>{const r=e.currentTarget.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;
+  const i=Math.abs(fx-Cam.div[0])<Math.abs(fx-Cam.div[1])?0:1;if(Math.abs(fx-Cam.div[i])<.06){drag=i;e.currentTarget.setPointerCapture(e.pointerId)}});
+$("setCv").addEventListener("pointermove",e=>{if(drag<0)return;const r=e.currentTarget.getBoundingClientRect();setDiv(drag,(e.clientX-r.left)/r.width)});
+$("setCv").addEventListener("pointerup",()=>drag=-1);
+
+/* ---------- worksheet and answer key ---------- */
+function sheets(){
+  $("shTable").innerHTML=`<tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}</th>`).join('')}</tr>`+
+    PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CATS.map(()=>r===3?`<td class="ar">My sentence:</td>`:`<td>Letter: ___<span class="tick"><span class="bx"></span></span><br>Answer:</td>`).join('')}</tr>`).join('');
+  $("shFj").innerHTML=FJ.map((f,i)=>`<div><b>Card ${i+1}</b>Letter: ___<span class="tick"><span class="bx"></span></span><br>Box:</div>`).join('');
+  $("kTable").innerHTML=`<tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}</th>`).join('')}</tr>`+
+    PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CLUES.map(col=>{const x=col[r];return r===3?`<td class="ar">${esc(x.w)}</td>`:`<td><i>${ZN[x.a]}</i>${esc(x.w)}</td>`}).join('')}</tr>`).join('');
+  $("kFj").innerHTML=FJ.map((f,i)=>`<div><b>Card ${i+1}</b>${ZN[f.a]}  ${esc(f.c[f.a])}</div>`).join('');
+}
+$("sheetBtn").addEventListener("click",()=>{sheets();$("sheetDlg").classList.add("on")});
+$("keyBtn").addEventListener("click",()=>{sheets();$("keyDlg").classList.add("on")});
+document.querySelectorAll("[data-print]").forEach(b=>b.addEventListener("click",()=>{try{window.print()}catch(e){}}));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".ov").classList.remove("on")));
 
 /* ---------- settings ---------- */
 function setUI(){
-  $("players").value=S.players;
-  $("goalSeg").innerHTML=[50,60,70,80].map(g=>`<button data-g="${g}" class="${g===S.goal?"on":""}">${g}%</button>`).join('');
   $("secSeg").innerHTML=[15,20,30].map(s=>`<button data-s="${s}" class="${s===S.secs?"on":""}">${s} seconds</button>`).join('');
   $("wrSeg").innerHTML=[0,30,60].map(s=>`<button data-w="${s}" class="${s===S.wsecs?"on":""}">${s?s+" seconds":"No timer"}</button>`).join('');
 }
-function setPlayers(v){S.players=Math.min(60,Math.max(1,Math.round(+v||30)));$("players").value=S.players}
-$("setBtn").addEventListener("click",()=>{setUI();$("setDlg").classList.add("on");$("players").focus()});
-$("plMinus").addEventListener("click",()=>setPlayers(S.players-1));
-$("plPlus").addEventListener("click",()=>setPlayers(S.players+1));
-$("players").addEventListener("change",e=>setPlayers(e.target.value));
-$("goalSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;S.goal=+b.dataset.g;setUI();draw()});
+$("setBtn").addEventListener("click",()=>{setUI();$("setDlg").classList.add("on")});
 $("secSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;S.secs=+b.dataset.s;setUI()});
 $("wrSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;S.wsecs=+b.dataset.w;setUI()});
 $("sdDone").addEventListener("click",()=>$("setDlg").classList.remove("on"));
@@ -408,16 +547,18 @@ let armed=false;
 $("resetBtn").addEventListener("click",e=>{
   const b=e.currentTarget;
   if(!armed){armed=true;b.textContent="Click again to reset";setTimeout(()=>{armed=false;b.textContent="New game"},3000);return}
-  S=Object.assign(fresh(),{players:S.players,goal:S.goal,secs:S.secs,wsecs:S.wsecs});armed=false;b.textContent="New game";draw();scores();
+  S=Object.assign(fresh(),{secs:S.secs,wsecs:S.wsecs});armed=false;b.textContent="New game";draw();
 });
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;
-  if($("sheetDlg").classList.contains("on")){$("sheetDlg").classList.remove("on");return}
-  if($("setDlg").classList.contains("on")){$("setDlg").classList.remove("on");return}
+  for(const id of ["camDlg","setDlg","sheetDlg","keyDlg"])if($(id).classList.contains("on")){$(id).classList.remove("on");status();return}
   if($("clue").classList.contains("on"))closeClue()});
 
-function start(d){S=Object.assign(fresh(),d&&d.res?d:{});draw();scores()}
+function start(d){S=Object.assign(fresh(),d&&Array.isArray(d.done)?{secs:d.secs||20,wsecs:d.wsecs??30,done:d.done}:{});draw();status()}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+requestAnimationFrame(paint);
+/* keep the "about N faces" labels fresh while students stand still after the timer */
+setInterval(()=>{if(cur&&cur.phase==="stay"&&Cam.ready())render()},1000);
 }
 </script>
 </body>
