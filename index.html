@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lean Canvas Jeopardy: Walk to answer</title>
-<meta name="claude:search" content="A Jeopardy review game for the six parts of a Lean Canvas, played solo by each student. The teacher opens a clue on a blue and gold board, students walk to floor box A, B or C, and a webcam finds their faces and shows roughly how many stand in each box, just for fun. Then the answer appears as a sentence with the blank filled in, matching the printable two-page answer sheet with fill-in-the-blank, matching and Final Jeopardy parts. Includes an answer key.">
+<meta name="claude:search" content="A Jeopardy review game for the six parts of a Lean Canvas, played solo by each student. The teacher opens a clue on a blue and gold board, students walk to floor box A, B or C, and a webcam finds their faces and shows roughly how many stand in each box, just for fun. Then the answer appears as a sentence with the blank filled in, matching the one-page printable fill-in-the-blank answer sheet. Includes an answer key.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -150,9 +150,9 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
 .paper .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}
 .paper .cards div{border:1.5px dashed #111;border-radius:6px;padding:4px 7px;font-size:12.5px}
 .paper .cards .lt{margin-top:3px}
-.paper .home{border:2px solid #0a1a8f;border-radius:8px;padding:8px 12px;margin-top:12px}
+.paper .home{border:2px solid #0a1a8f;border-radius:8px;padding:6px 12px;margin-top:8px}
 .paper .home ul{margin:4px 0;padding-left:1.2em}
-.paper .score{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px;font-weight:800;font-size:14px}
+.paper .score{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:8px;font-weight:800;font-size:14px}
 .paper.key .ln{border:0}
 @media print{
   body{background:#fff}
@@ -189,7 +189,7 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
 
 <section class="how" aria-label="How to play">
   <ol>
-    <li><b>Everybody plays alone.</b> Each student has an answer sheet and a pen. Start with Part B: match the boxes.</li>
+    <li><b>Everybody plays alone.</b> Each student has an answer sheet and a pen.</li>
     <li><b>Walk</b> to box A, B or C before the time ends. The live camera shows you on screen and finds your faces, just for fun.</li>
     <li><b>Reveal.</b> The screen shows the answer as a sentence with the blank filled in.</li>
     <li><b>Fill in the blank</b> in the square for that tile and write the letter. Tick “Right box?” if you stood in the right place.</li>
@@ -289,7 +289,7 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
 </div>
 
 <div class="ov" id="sheetDlg" role="dialog" aria-modal="true" aria-labelledby="shh">
-  <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>Two pages per student (print both sides). A4, landscape.</p></div>
+  <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>One page per student. A4, landscape.</p></div>
   <div id="sheetBody"></div>
 </div>
 
@@ -371,7 +371,7 @@ function draw(){
 /* ---------- clues ---------- */
 function clueAt(k){
   if(k.startsWith("fj-")){const i=+k.slice(3),f=FJ[i];
-    return {k,fj:i,b:`Card ${i+1} goes in the ___ box.`,sq:`Final Jeopardy · Card ${i+1}`,tag:`Final Jeopardy · Card ${i+1} of 6`,q:`Cloth bag, card ${i+1}: “${f.t}” Which Lean Canvas box?`,ch:f.c,a:f.a,w:f.c[f.a],why:f.why}}
+    return {k,fj:i,b:`Card ${i+1} goes in the ___ box.`,sq:`Final Jeopardy`,tag:`Final Jeopardy · Card ${i+1} of 6`,q:`Cloth bag, card ${i+1}: “${f.t}” Which Lean Canvas box?`,ch:f.c,a:f.a,w:f.c[f.a],why:f.why}}
   const [c,r]=k.split("-").map(Number),x=CLUES[c][r],sq=`${CATS[c].n} · ${PTS[r]}`;
   return x.act?{k,act:true,sq,tag:`${sq} · Act it out!`,q:x.q,say:x.say,w:x.w,b:x.b}:{k,sq,tag:sq,q:x.q,ch:x.c,a:x.a,w:x.w,b:x.b,why:x.why};
 }
@@ -405,7 +405,7 @@ function render(){
     ?`<div class="top"><b>Example sentence</b><div>“${fill(x.b,x.w)}”</div></div>
       <div class="ws"><span class="sq">Fill in the blank in square: ${esc(x.sq)}</span><span class="w">${fill(x.b,x.w)}</span><span class="tk">Or write your own idea in the blank.</span></div>`
     :`<div class="top"><b>Correct answer</b><div>${ZN[x.a]}) ${esc(x.ch[x.a])}</div></div><div class="why">${esc(x.why)}</div>
-      <div class="ws"><span class="sq">Fill in the blank in square: ${esc(x.sq)}</span><span class="w"><i>${ZN[x.a]}</i>${fill(x.b,x.w)}</span><span class="tk">Stood in box ${ZN[x.a]}? Tick <span class="bx"></span></span></div>`;
+      <div class="ws"><span class="sq">${x.fj!=null?"Bonus round: not on the answer sheet. Say it aloud.":"Fill in the blank in square: "+esc(x.sq)}</span><span class="w"><i>${ZN[x.a]}</i>${fill(x.b,x.w)}</span>${x.fj!=null?"":`<span class="tk">Stood in box ${ZN[x.a]}? Tick <span class="bx"></span></span>`}</div>`;
 }
 function run(secs,onEnd){stopT();left=secs;$("ctime").textContent=left;
   tm=setInterval(()=>{left--;if(left>0&&left<=3)beep(880,.12);if(left<=0){stopT();beep(220,.6);onEnd()}else{$("ctime").textContent=left;if(cur&&cur.phase==="walk")render()}},1000)}
@@ -562,37 +562,16 @@ $("setCv").addEventListener("pointermove",e=>{if(drag<0)return;const r=e.current
 $("setCv").addEventListener("pointerup",()=>drag=-1);
 
 /* ---------- worksheet and answer key ---------- */
-/* Part B: the same matching quiz as the exit ticket in the print pack */
-const MB=[1,0,5,2,4,3],MQ=["What is the price?","Where do we sell it?","What is the problem?","Who will buy it?","What do we sell?","Why is it special?"],MA=["d","c","a","f","b","e"];
-const CANV=[0,3,2,1,4,5];
 function paper(key){
-  const pA=`<table><tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}<small>${c.q}</small></th>`).join('')}</tr>`+
+  const grid=`<table><tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}<small>${c.q}</small></th>`).join('')}</tr>`+
     PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CLUES.map(col=>{const x=col[r];
       if(r===3)return `<td class="ar"><b>Act it out.</b> <span class="cz">${fill(x.b,key?x.w:null)}</span></td>`;
       return `<td><div class="cz">${fill(x.b,key?x.w:null)}</div><div class="lt"><span>Letter: ${key?`<i>${ZN[x.a]}</i>`:`<span class="bx"></span>`}</span><span>Right box? <span class="bx"></span></span></div></td>`}).join('')}</tr>`).join('')+`</table>`;
-  const pB=`<div class="match">${MB.map((c,i)=>`<span><b>${i+1}.</b> ${CATS[c].n}</span><span class="bk">${key?MA[i]:""}</span><span class="mq"><b>${"abcdef"[i]}</b>${MQ[i]}</span>`).join('')}</div>`;
-  const where=c=>FJ.findIndex(f=>f.c[f.a]===CATS[c].n);
-  const pC=`<div class="canvas">${CANV.map(c=>`<div><b>${CATS[c].n}</b>${CATS[c].q}<span class="cn">Card: ${key?`<u>${where(c)+1}</u>`:"______"}</span></div>`).join('')}</div>
-    <div class="cards">${FJ.map((f,i)=>`<div><b>${i+1}.</b> ${esc(f.t)}<div class="lt"><span>Letter: ${key?`<i>${ZN[f.a]}</i>`:`<span class="bx"></span>`}</span><span>Right box? <span class="bx"></span></span></div></div>`).join('')}</div>`;
-  const head=(t,id)=>`<h2${id?` id="${id}"`:""}>${t}</h2>`+(key?"":`<div class="who"><span>Name:</span><span class="s">Class:</span><span class="s">No.:</span></div>`);
-  return `<div class="paper${key?" key":""}">${head(key?"Answer key: Lean Canvas Jeopardy":"Lean Canvas Jeopardy: my answer sheet",key?"khd":"shh")}
-    <h3>Part A. Fill in the blank (play the game)</h3>
-    <p>${key?"Each blank shows the short answer from the game screen.":"After each question, the screen shows the answer. Find the same square. Write the letter in the small box and fill in the blank. Tick “Right box?” if you stood in the right box."}</p>${pA}
-    </div>
-  <div class="paper${key?" key":""}"><h2>${key?"Answer key: page 2":"My answer sheet: page 2"}</h2>
-    <div class="two"><div>
-      <h3>Part B. Match the boxes (warm-up)</h3>
-      <p>Write the letter of the question (a-f) next to each Lean Canvas box.</p>${pB}
-      <div class="home"><b>${key?"Home review":"Home review: bring this sheet home"}</b><ul>
-        <li>Read your answers in Part A again. Fix any wrong blank.</li>
-        <li>Say the six boxes and their questions to a family member.</li>
-        <li>Bring this sheet back next lesson for a short quiz.</li></ul>
-        ${key?"":"Family member's signature: ____________________"}</div>
-    </div><div>
-      <h3>Part C. Final Jeopardy: the cloth bag</h3>
-      <p>Play the six cards. Write the letter you chose and tick if you were right. Then write each card number in the right box of the Lean Canvas.</p>${pC}
-    </div></div>
-    ${key?"":`<div class="score"><span>Part A: ____ / 18</span><span>Part C: ____ / 6</span><span>My total ticks: ____ / 24</span><span>Part B: ____ / 6</span><span>Teacher check: ________</span></div>`}
+  return `<div class="paper${key?" key":""}"><h2 id="${key?"khd":"shh"}">${key?"Answer key: Lean Canvas Jeopardy":"Lean Canvas Jeopardy: my answer sheet"}</h2>
+    ${key?"":`<div class="who"><span>Name:</span><span class="s">Class:</span><span class="s">No.:</span></div>`}
+    <p>${key?"Each blank shows the short answer from the game screen.":"After each question, the screen shows the answer. Find the same square. Write the letter in the small box and fill in the blank. Tick “Right box?” if you stood in the right box."}</p>${grid}
+    ${key?"":`<div class="home"><b>Home review:</b> take this sheet home. Read your answers again and fix any wrong blank. Say the six boxes and their questions to a family member. Bring the sheet back next lesson.
+      <div class="score"><span>My ticks: ____ / 18</span><span>Family member's signature: ____________________</span><span>Teacher check: ________</span></div></div>`}
   </div>`;
 }
 function sheets(){$("sheetBody").innerHTML=paper(false);$("keyBody").innerHTML=paper(true)}
