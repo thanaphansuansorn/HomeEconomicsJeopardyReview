@@ -1,20 +1,19 @@
 # Home Economics Jeopardy Review
 
-`index.html` is **Lean Canvas Jeopardy: Walk to answer**, a whole-class review game for about 30 students. No camera is needed.
+`index.html` is **Lean Canvas Jeopardy: Walk to answer**. Every student plays alone with a paper worksheet.
 
 ## How a question works
 
 1. The teacher opens a tile and reads the clue.
-2. Press **Start**. Students walk to floor box A, B or C before the time ends (20 seconds), then stay in the box.
-3. Press **Reveal answer**. The screen shows the answer and a short reason.
-4. Every student writes the answer on the **answer sheet**, in the square that matches the tile, and ticks the box if they stood in the right place. Press **Writing time** for a 30-second timer.
-5. The teacher counts the students in the right box and types the number. If 60% or more are right, the class gets the points; if not, the teacher does.
+2. Press **Start**. Students walk to floor box A, B or C before the time ends (20 seconds).
+3. If the camera is on, it draws a frame on each face it finds and shows roughly how many faces are in each box. This is only for fun, not for scoring.
+4. Press **Show the answer**. The correct answer appears in the same short words as the worksheet, with the square to write it in. Faces in the right box get a gold star.
+5. Students copy the answer onto their worksheet and tick the square if they stood in the right box.
 
-Act-it-out tiles (400): everybody acts for 30 seconds, then writes a sentence. The teacher picks who gets the points.
-Final Jeopardy: six cloth-bag cards, one walk each.
+At the end, open **Answer key**: students check their worksheet square by square and count their ticks (out of 24).
 
 ## Before class
 
-- Click **Answer sheet**, then **Print**: one sheet per student (A4 landscape).
+- **Worksheet**, then **Print**: one per student (A4 landscape). **Answer key** can be printed too.
 - Tape three boxes on the floor: A left, B middle, C right (as students look at the screen).
-- In **Settings**, set how many students are playing, the goal %, and the walk and writing times.
+- **Camera** (optional): put the webcam on top of the screen facing the class, press **Start camera**, click Allow, and drag the yellow lines to match the boxes. The face finder loads from the internet.
