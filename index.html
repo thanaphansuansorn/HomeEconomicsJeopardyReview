@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lean Canvas Jeopardy: Walk to answer</title>
-<meta name="claude:search" content="A Jeopardy review game for the six parts of a Lean Canvas, played solo by each student. The teacher opens a clue on a blue and gold board, students walk to floor box A, B or C, and a webcam finds their faces and shows roughly how many stand in each box, just for fun. Then the correct answer appears in the same short form as the printable worksheet, so every student writes it and ticks their own score. Includes an answer key and Final Jeopardy.">
+<meta name="claude:search" content="A Jeopardy review game for the six parts of a Lean Canvas, played solo by each student. The teacher opens a clue on a blue and gold board, students walk to floor box A, B or C, and a webcam finds their faces and shows roughly how many stand in each box, just for fun. Then the answer appears as a sentence with the blank filled in, matching the printed one-page fill-in-the-blank answer sheet. Includes an answer key.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,8 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 10px}
 .ans .why{padding:10px 18px 0;font-size:clamp(17px,1.8vw,22px);font-weight:600}
 .ans .ws{margin:10px 18px 16px;border:3px dashed #0a1a8f;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .ans .ws .sq{font-weight:800;color:#0a1a8f;font-size:clamp(15px,1.5vw,18px);text-transform:uppercase;flex-basis:100%}
-.ans .ws .w{font-size:clamp(24px,3vw,38px);font-weight:800;color:#1730d6}
+.ans .ws .w{font-size:clamp(20px,2.4vw,32px);font-weight:700;color:#111;line-height:1.25}
+.ans .ws .w u{color:#1730d6;font-weight:800;text-decoration-thickness:3px;text-underline-offset:4px}
 .ans .ws .w i{display:inline-block;background:#0a1a8f;color:#fff;font:400 1em/1.1 Anton,sans-serif;font-style:normal;border-radius:6px;padding:0 .3em;margin-right:.3em}
 .ans .ws .tk{margin-left:auto;font-weight:700}
 .bx{display:inline-block;width:1.1em;height:1.1em;border:2px solid currentColor;border-radius:3px;vertical-align:-.15em}
@@ -117,34 +118,44 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
 
 .pbar{align-items:center;justify-content:center;margin:0 0 14px}
 .pbar p{margin:0;color:var(--soft)}
-.paper{background:#fff;color:#111;width:min(1123px,100%);padding:22px 26px;border-radius:6px;font:14px/1.35 Archivo,Arial,sans-serif}
-.paper h2{margin:0;font:400 28px/1.1 Anton,sans-serif;color:#0a1a8f}
-.paper .who{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0;font-weight:700}
-.paper .who span{flex:1 1 140px;border-bottom:1.5px solid #111;padding-bottom:2px}
-.paper .who span.s{flex:0 1 110px}
-.paper p{margin:4px 0 8px}
+.paper{background:#fff;color:#111;width:min(1123px,100%);padding:20px 24px;border-radius:6px;font:13px/1.35 Archivo,Arial,sans-serif;margin-bottom:16px}
+.paper h2{margin:0;font:400 26px/1.1 Anton,sans-serif;color:#0a1a8f}
+.paper h3{margin:12px 0 4px;font:400 18px/1.1 Anton,sans-serif;color:#0a1a8f}
+.paper p{margin:2px 0 6px}
 .paper table{width:100%;border-collapse:collapse;table-layout:fixed}
 .paper th,.paper td{border:1.5px solid #111;padding:4px 6px;vertical-align:top;text-align:left}
-.paper th{background:#e8ecff;font-size:13px;text-transform:uppercase}
-.paper th.pt{width:58px}
-.paper td{height:80px;font-size:12px;color:#444}
-.paper td.pt{font:400 22px Anton,sans-serif;color:#0a1a8f;text-align:center;vertical-align:middle}
-.paper td.ar{height:62px}
-.paper .tick{float:right}
-.paper .fjr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px}
-.paper .fjr div{border:1.5px solid #111;padding:4px 6px;height:56px;font-size:12px}
-.paper .fjr b{display:block;font-size:13px;color:#111}
-.paper .foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-weight:800}
-.paper.key td{height:auto;font-size:15px;color:#111}
-.paper.key td i{font:400 18px/1 Anton,sans-serif;font-style:normal;color:#0a1a8f;margin-right:6px}
-.paper.key td.ar{font-size:13px;font-style:italic}
-.paper.key .fjr div{height:auto;font-size:15px;font-weight:700}
+.paper th{background:#e8ecff;font-size:12px;text-transform:uppercase}
+.paper th small{display:block;text-transform:none;font-weight:500}
+.paper th.pt{width:50px}
+.paper td{height:112px;font-size:13px}
+.paper td.pt{font:400 20px Anton,sans-serif;color:#0a1a8f;text-align:center;vertical-align:middle}
+.paper td.ar{height:96px;background:#f6f0ff}
+.paper .cz{line-height:1.6}
+.paper .cz u{font-weight:800;color:#0a1a8f}
+.paper .lt{display:flex;justify-content:space-between;margin-top:4px;font-weight:700;font-size:12px}
+.paper .lt i{font:400 16px/1 Anton,sans-serif;font-style:normal;color:#0a1a8f}
+.paper .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px}
+.paper .match{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.2fr);gap:7px 10px;align-items:center;font-size:14px}
+.paper .match .bk{border:1.5px solid #111;border-radius:4px;height:26px;text-align:center;font-weight:800;color:#0a1a8f;line-height:24px}
+.paper .match .mq{display:flex;gap:6px}.paper .match .mq b{width:1.2em;flex:none}
+.paper .canvas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid #111}
+.paper .canvas div{border:1px solid #111;padding:5px 7px;min-height:70px;font-size:12.5px}
+.paper .canvas b{display:block;text-transform:uppercase;font-size:12px;color:#0a1a8f}
+.paper .canvas .cn{display:block;margin-top:8px;font-weight:700}
+.paper .canvas .cn u{font:400 20px Anton,sans-serif;color:#0a1a8f;text-decoration:none}
+.paper .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}
+.paper .cards div{border:1.5px dashed #111;border-radius:6px;padding:4px 7px;font-size:12.5px}
+.paper .cards .lt{margin-top:3px}
+.paper .home{border:2px solid #0a1a8f;border-radius:8px;padding:6px 12px;margin-top:8px}
+.paper .home ul{margin:4px 0;padding-left:1.2em}
+.paper .score{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:8px;font-weight:800;font-size:14px}
 @media print{
   body{background:#fff}
   body>*:not(.ov.on){display:none!important}
   .ov.on{display:block!important;position:static;padding:0;background:#fff;overflow:visible}
   .pbar{display:none!important}
-  .paper{width:100%;padding:0;border-radius:0}
+  .paper{width:100%;padding:0;border-radius:0;margin:0;break-after:page}
+  .paper:last-child{break-after:auto}
   @page{size:A4 landscape;margin:9mm}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -155,7 +166,6 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
   <h1>Lean Canvas Jeopardy<small>Walk to your box. Write the answer. Score yourself.</small></h1>
   <div class="tools">
     <button id="camBtn"><span class="dot" id="camDot"></span><span id="camTxt">Camera: off</span></button>
-    <button id="sheetBtn">Worksheet</button>
     <button id="keyBtn">Answer key</button>
     <button class="fj" id="fjBtn">Final Jeopardy</button>
     <button id="setBtn">Settings</button>
@@ -173,11 +183,11 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
 
 <section class="how" aria-label="How to play">
   <ol>
-    <li><b>Everybody plays alone.</b> Each student has a worksheet and a pen.</li>
+    <li><b>Everybody plays alone.</b> Each student has an answer sheet and a pen.</li>
     <li><b>Walk</b> to box A, B or C before the time ends. The live camera shows you on screen and finds your faces, just for fun.</li>
-    <li><b>Reveal.</b> The correct answer shows in the same short words as the worksheet.</li>
-    <li><b>Write</b> it in the square for that tile. Tick the box if you stood in the right place.</li>
-    <li><b>At the end</b>, check your sheet with the answer key and count your ticks.</li>
+    <li><b>Reveal.</b> The screen shows the answer as a sentence with the blank filled in.</li>
+    <li><b>Fill in the blank</b> in the square for that tile and write the letter. Tick “Right box?” if you stood in the right place.</li>
+    <li><b>At the end</b>, check your sheet with the answer key, count your ticks and take it home to review.</li>
   </ol>
   <svg viewBox="0 0 640 250" role="img" aria-label="Floor plan: a camera on the screen at the front looks at three floor boxes, A blue on the left, B green in the middle, C red on the right, with students standing in them.">
     <rect x="230" y="6" width="180" height="44" rx="6" fill="#fff"/><text x="300" y="35" fill="#0a1a8f" font-family="Archivo" font-weight="800" font-size="17" text-anchor="middle">screen</text>
@@ -272,28 +282,9 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
   </div>
 </div>
 
-<div class="ov" id="sheetDlg" role="dialog" aria-modal="true" aria-labelledby="shh">
-  <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>One sheet per student. A4, landscape.</p></div>
-  <div class="paper">
-    <h2 id="shh">Lean Canvas Jeopardy: my answers</h2>
-    <div class="who"><span>Name:</span><span class="s">Class:</span><span class="s">No.:</span></div>
-    <p>After each question, copy the answer from the screen into the square for that tile: the letter and the short answer. Tick the small box if you stood in the right box.</p>
-    <table id="shTable"></table>
-    <p style="margin-top:10px"><b>Final Jeopardy: cloth bag.</b> Write the letter and the Lean Canvas box for each card.</p>
-    <div class="fjr" id="shFj"></div>
-    <div class="foot"><span>My ticks: ______ / 24</span><span>Teacher check: ______</span></div>
-  </div>
-</div>
-
-<div class="ov" id="keyDlg" role="dialog" aria-modal="true" aria-labelledby="kh">
-  <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>Show this at the end. Students check their worksheet square by square.</p></div>
-  <div class="paper key">
-    <h2 id="kh">Answer key: check your worksheet</h2>
-    <p>Check the letter and the short answer in each square. You get 1 tick for each 100, 200 or 300 question and each Final Jeopardy card where you stood in the right box. Total 24.</p>
-    <table id="kTable"></table>
-    <p style="margin-top:10px"><b>Final Jeopardy: cloth bag.</b></p>
-    <div class="fjr" id="kFj"></div>
-  </div>
+<div class="ov" id="keyDlg" role="dialog" aria-modal="true" aria-labelledby="khd">
+  <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>Show this at the end. Students check their answer sheet square by square.</p></div>
+  <div id="keyBody"></div>
 </div>
 
 <script>
@@ -331,6 +322,15 @@ const CLUES=[
    {q:"A bookmark costs 3 baht to make. Which is a fair price?",c:["1 baht","5 baht","100 baht"],a:1,w:"5 baht",why:"5 baht pays the cost and gives a small profit. It is fair."},
    {q:"We sell 10 bookmarks. Each bookmark is 5 baht. How much money do we get?",c:["15 baht","50 baht","105 baht"],a:1,w:"50 baht",why:"10 x 5 = 50 baht."},
    {act:1,q:"Act like a shopkeeper and a customer. Buy a snack. Say the price and give the change.",say:"It is ... baht. Here is ... baht. Your change is ... baht.",w:"It is 15 baht. Your change is 5 baht."}]];
+/* b = the fill-in-the-blank sentence on the answer sheet; ___ is the blank. Act-it-out rows also give the example fill. */
+const BL=[
+ [["Thirsty after sport is ___."],["Plastic bags make rubbish. We can sell ___."],["A problem: students often ___."],["The problem is ___.","students are thirsty"]],
+ [["Customers are the people who ___ it."],["A pencil shop is next to a school. The main customers are ___."],["Cold drinks on sports day: the best customers are ___."],["Our food is for ___!","students and teachers"]],
+ [["The Special Point box asks: Why is it ___?"],["A cloth bag is special because you can ___."],["On a hot day, Shop A is special because ___."],["Buy it now! It is special because ___.","you can use it many times"]],
+ [["The Our Product box asks: What do we ___?"],["Students lose their place in a book. We can sell ___."],["A product, not a customer, is ___."],["Your product is ___.","a bookmark"]],
+ [["A place to sell snacks at school is ___."],["Sell cold drinks on sports day ___."],["A way to sell online is ___."],["Come to our shop at ___!","the school fair"]],
+ [["A water price of 10 baht goes in the ___ box."],["A bookmark costs 3 baht to make. A fair price is ___."],["10 bookmarks x 5 baht = ___."],["It is 15 baht. Here is 20 baht. Your change is ___.","5 baht"]]];
+CLUES.forEach((col,c)=>col.forEach((x,r)=>{x.b=BL[c][r][0];if(x.act)x.w=BL[c][r][1]}));
 /* Final Jeopardy: the six cloth-bag cards from the print pack, one walk each */
 const FJ=[
  {t:"A cloth bag with a fun picture.",c:["Problem","Our Product","Money"],a:1,why:"It is the thing we sell."},
@@ -342,6 +342,7 @@ const FJ=[
 const PTS=[100,200,300,400],ZN=["A","B","C"],ZC=["#2f6bff","#16a34a","#e11d48"],ACT_SECS=30;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fill=(b,w,blank)=>esc(b).replace("___",w==null?(blank||"<span class=\"ln\"></span>"):`<u>${esc(w)}</u>`);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let S,cur=null,tm=null,left=0;
 const fresh=()=>({secs:20,wsecs:30,done:[]});
@@ -359,9 +360,9 @@ function draw(){
 /* ---------- clues ---------- */
 function clueAt(k){
   if(k.startsWith("fj-")){const i=+k.slice(3),f=FJ[i];
-    return {k,fj:i,sq:`Final Jeopardy · Card ${i+1}`,tag:`Final Jeopardy · Card ${i+1} of 6`,q:`Cloth bag, card ${i+1}: “${f.t}” Which Lean Canvas box?`,ch:f.c,a:f.a,w:f.c[f.a],why:f.why}}
+    return {k,fj:i,b:`Card ${i+1} goes in the ___ box.`,sq:`Final Jeopardy`,tag:`Final Jeopardy · Card ${i+1} of 6`,q:`Cloth bag, card ${i+1}: “${f.t}” Which Lean Canvas box?`,ch:f.c,a:f.a,w:f.c[f.a],why:f.why}}
   const [c,r]=k.split("-").map(Number),x=CLUES[c][r],sq=`${CATS[c].n} · ${PTS[r]}`;
-  return x.act?{k,act:true,sq,tag:`${sq} · Act it out!`,q:x.q,say:x.say,w:x.w}:{k,sq,tag:sq,q:x.q,ch:x.c,a:x.a,w:x.w,why:x.why};
+  return x.act?{k,act:true,sq,tag:`${sq} · Act it out!`,q:x.q,say:x.say,w:x.w,b:x.b}:{k,sq,tag:sq,q:x.q,ch:x.c,a:x.a,w:x.w,b:x.b,why:x.why};
 }
 function openClue(k){
   stopT();
@@ -380,8 +381,8 @@ function render(){
   T.textContent=ph==="ready"?x.secs:(ph==="walk"||ph==="writing")?Math.max(left,0):ph==="stay"?"Time!":"Pens down";
   T.classList.toggle("end",ph==="stay"||ph==="written");
   $("cstat").textContent=x.act
-    ?({ready:"Everybody stands up. Get ready to act!",walk:"Act now! Say the sentence.",stay:"Time! Sit down.",shown:"Copy the sentence onto your worksheet.",writing:"Copy the sentence onto your worksheet.",written:""}[ph])
-    :({ready:`Press Start. Walk to box A${x.ch.length>2?", B or C":" or B"}.`,walk:"Walk to your box now!",stay:"Time! Stay in your box and look at the camera.",shown:"Copy the answer onto your worksheet.",writing:"Copy the answer onto your worksheet.",written:"Go back to your seat."}[ph]);
+    ?({ready:"Everybody stands up. Get ready to act!",walk:"Act now! Say the sentence.",stay:"Time! Sit down.",shown:"Fill in the blank on your answer sheet.",writing:"Fill in the blank on your answer sheet.",written:""}[ph])
+    :({ready:`Press Start. Walk to box A${x.ch.length>2?", B or C":" or B"}.`,walk:"Walk to your box now!",stay:"Time! Stay in your box and look at the camera.",shown:"Fill in the blank on your answer sheet.",writing:"Fill in the blank on your answer sheet.",written:"Go back to your seat."}[ph]);
   $("bStart").hidden=ph!=="ready";$("bStart").textContent=`Start ${x.secs} seconds`;
   $("bStop").hidden=ph!=="walk"&&ph!=="writing";
   $("bReveal").hidden=ph!=="stay";$("bReveal").textContent=x.act?"Show the sentence":"Show the answer";
@@ -390,10 +391,10 @@ function render(){
   $("clueOff").hidden=Cam.on;$("cfun").hidden=!Cam.on||!!x.act;
   const A=$("cans");A.classList.toggle("on",shown);
   A.innerHTML=!shown?"":x.act
-    ?`<div class="top"><b>Example sentence</b><div>“${esc(x.w)}”</div></div>
-      <div class="ws"><span class="sq">Worksheet square: ${esc(x.sq)}</span><span class="w">${esc(x.w)}</span><span class="tk">Or write your own sentence.</span></div>`
+    ?`<div class="top"><b>Example sentence</b><div>“${fill(x.b,x.w)}”</div></div>
+      <div class="ws"><span class="sq">Fill in the blank in square: ${esc(x.sq)}</span><span class="w">${fill(x.b,x.w)}</span><span class="tk">Or write your own idea in the blank.</span></div>`
     :`<div class="top"><b>Correct answer</b><div>${ZN[x.a]}) ${esc(x.ch[x.a])}</div></div><div class="why">${esc(x.why)}</div>
-      <div class="ws"><span class="sq">Write in square: ${esc(x.sq)}</span><span class="w"><i>${ZN[x.a]}</i>${esc(x.w)}</span><span class="tk">Stood in box ${ZN[x.a]}? Tick <span class="bx"></span></span></div>`;
+      <div class="ws"><span class="sq">${x.fj!=null?"Bonus round: not on the answer sheet. Say it aloud.":"Fill in the blank in square: "+esc(x.sq)}</span><span class="w"><i>${ZN[x.a]}</i>${fill(x.b,x.w)}</span>${x.fj!=null?"":`<span class="tk">Stood in box ${ZN[x.a]}? Tick <span class="bx"></span></span>`}</div>`;
 }
 function run(secs,onEnd){stopT();left=secs;$("ctime").textContent=left;
   tm=setInterval(()=>{left--;if(left>0&&left<=3)beep(880,.12);if(left<=0){stopT();beep(220,.6);onEnd()}else{$("ctime").textContent=left;if(cur&&cur.phase==="walk")render()}},1000)}
@@ -549,16 +550,16 @@ $("setCv").addEventListener("pointerdown",e=>{const r=e.currentTarget.getBoundin
 $("setCv").addEventListener("pointermove",e=>{if(drag<0)return;const r=e.currentTarget.getBoundingClientRect();setDiv(drag,(e.clientX-r.left)/r.width)});
 $("setCv").addEventListener("pointerup",()=>drag=-1);
 
-/* ---------- worksheet and answer key ---------- */
-function sheets(){
-  $("shTable").innerHTML=`<tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}</th>`).join('')}</tr>`+
-    PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CATS.map(()=>r===3?`<td class="ar">My sentence:</td>`:`<td>Letter: ___<span class="tick"><span class="bx"></span></span><br>Answer:</td>`).join('')}</tr>`).join('');
-  $("shFj").innerHTML=FJ.map((f,i)=>`<div><b>Card ${i+1}</b>Letter: ___<span class="tick"><span class="bx"></span></span><br>Box:</div>`).join('');
-  $("kTable").innerHTML=`<tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}</th>`).join('')}</tr>`+
-    PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CLUES.map(col=>{const x=col[r];return r===3?`<td class="ar">${esc(x.w)}</td>`:`<td><i>${ZN[x.a]}</i>${esc(x.w)}</td>`}).join('')}</tr>`).join('');
-  $("kFj").innerHTML=FJ.map((f,i)=>`<div><b>Card ${i+1}</b>${ZN[f.a]}  ${esc(f.c[f.a])}</div>`).join('');
+/* ---------- answer key (the blank answer sheet is printed from lesson-materials) ---------- */
+function paper(){
+  const grid=`<table><tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}<small>${c.q}</small></th>`).join('')}</tr>`+
+    PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CLUES.map(col=>{const x=col[r];
+      if(r===3)return `<td class="ar"><b>Act it out.</b> <span class="cz">${fill(x.b,x.w)}</span></td>`;
+      return `<td><div class="cz">${fill(x.b,x.w)}</div><div class="lt"><span>Letter: <i>${ZN[x.a]}</i></span><span>Right box? <span class="bx"></span></span></div></td>`}).join('')}</tr>`).join('')+`</table>`;
+  return `<div class="paper key"><h2 id="khd">Answer key: Lean Canvas Jeopardy</h2>
+    <p>Check each blank on your answer sheet. Each blank shows the short answer from the game screen.</p>${grid}</div>`;
 }
-$("sheetBtn").addEventListener("click",()=>{sheets();$("sheetDlg").classList.add("on")});
+function sheets(){$("keyBody").innerHTML=paper()}
 $("keyBtn").addEventListener("click",()=>{sheets();$("keyDlg").classList.add("on")});
 document.querySelectorAll("[data-print]").forEach(b=>b.addEventListener("click",()=>{try{window.print()}catch(e){}}));
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".ov").classList.remove("on")));
@@ -580,7 +581,7 @@ $("resetBtn").addEventListener("click",e=>{
   S=Object.assign(fresh(),{secs:S.secs,wsecs:S.wsecs});armed=false;b.textContent="New game";draw();
 });
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;
-  for(const id of ["camDlg","setDlg","sheetDlg","keyDlg"])if($(id).classList.contains("on")){$(id).classList.remove("on");status();return}
+  for(const id of ["camDlg","setDlg","keyDlg"])if($(id).classList.contains("on")){$(id).classList.remove("on");status();return}
   if($("clue").classList.contains("on"))closeClue()});
 
 function start(d){S=Object.assign(fresh(),d&&Array.isArray(d.done)?{secs:d.secs||20,wsecs:d.wsecs??30,done:d.done}:{});draw();status();autoCam()}

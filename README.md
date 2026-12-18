@@ -10,10 +10,14 @@
 4. Press **Show the answer**. The correct answer appears in the same short words as the worksheet, with the square to write it in. Faces in the right box get a gold star.
 5. Students copy the answer onto their worksheet and tick the square if they stood in the right box.
 
-At the end, open **Answer key**: students check their worksheet square by square and count their ticks (out of 24).
+At the end, open **Answer key**: students check their worksheet square by square and count their ticks (out of 18).
 
 ## Before class
 
-- **Worksheet**, then **Print**: one per student (A4 landscape). **Answer key** can be printed too.
+- Print the answer sheet from `lesson-materials/Answer Sheet - Lean Canvas Jeopardy.pdf`: one page per student (A4 landscape). Each square is a fill-in-the-blank sentence with a Letter box and a "Right box?" tick. The bottom has the score (out of 18) and a home review. The game's **Answer key** button shows the answers for checking.
 - Tape three boxes on the floor: A left, B middle, C right (as students look at the screen).
 - **Camera** (optional): put the webcam on top of the screen facing the class, press **Start camera**, click Allow, and drag the yellow lines to match the boxes. The face finder loads from the internet. Next time, the camera turns on by itself. Use **Bigger** / **Hide** on the live camera panel.
+
+## Lesson materials
+
+The `lesson-materials` folder has the lesson plan (Word, 50 minutes), the answer sheet and the answer key (PDF). The answer key PDF is the same as the game's Answer key screen.
