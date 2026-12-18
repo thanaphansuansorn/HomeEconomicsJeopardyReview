@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lean Canvas Jeopardy: Walk to answer</title>
-<meta name="claude:search" content="A Jeopardy review game for the six parts of a Lean Canvas, played solo by each student. The teacher opens a clue on a blue and gold board, students walk to floor box A, B or C, and a webcam finds their faces and shows roughly how many stand in each box, just for fun. Then the answer appears as a sentence with the blank filled in, matching the one-page printable fill-in-the-blank answer sheet. Includes an answer key.">
+<meta name="claude:search" content="A Jeopardy review game for the six parts of a Lean Canvas, played solo by each student. The teacher opens a clue on a blue and gold board, students walk to floor box A, B or C, and a webcam finds their faces and shows roughly how many stand in each box, just for fun. Then the answer appears as a sentence with the blank filled in, matching the printed one-page fill-in-the-blank answer sheet. Includes an answer key.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -121,9 +121,6 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
 .paper{background:#fff;color:#111;width:min(1123px,100%);padding:20px 24px;border-radius:6px;font:13px/1.35 Archivo,Arial,sans-serif;margin-bottom:16px}
 .paper h2{margin:0;font:400 26px/1.1 Anton,sans-serif;color:#0a1a8f}
 .paper h3{margin:12px 0 4px;font:400 18px/1.1 Anton,sans-serif;color:#0a1a8f}
-.paper .who{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0;font-weight:700}
-.paper .who span{flex:1 1 140px;border-bottom:1.5px solid #111;padding-bottom:2px}
-.paper .who span.s{flex:0 1 110px}
 .paper p{margin:2px 0 6px}
 .paper table{width:100%;border-collapse:collapse;table-layout:fixed}
 .paper th,.paper td{border:1.5px solid #111;padding:4px 6px;vertical-align:top;text-align:left}
@@ -134,7 +131,6 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
 .paper td.pt{font:400 20px Anton,sans-serif;color:#0a1a8f;text-align:center;vertical-align:middle}
 .paper td.ar{height:96px;background:#f6f0ff}
 .paper .cz{line-height:1.6}
-.paper .ln{display:inline-block;min-width:92%;border-bottom:1.5px solid #111;height:1.1em;vertical-align:bottom}
 .paper .cz u{font-weight:800;color:#0a1a8f}
 .paper .lt{display:flex;justify-content:space-between;margin-top:4px;font-weight:700;font-size:12px}
 .paper .lt i{font:400 16px/1 Anton,sans-serif;font-style:normal;color:#0a1a8f}
@@ -153,7 +149,6 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
 .paper .home{border:2px solid #0a1a8f;border-radius:8px;padding:6px 12px;margin-top:8px}
 .paper .home ul{margin:4px 0;padding-left:1.2em}
 .paper .score{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:8px;font-weight:800;font-size:14px}
-.paper.key .ln{border:0}
 @media print{
   body{background:#fff}
   body>*:not(.ov.on){display:none!important}
@@ -171,7 +166,6 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
   <h1>Lean Canvas Jeopardy<small>Walk to your box. Write the answer. Score yourself.</small></h1>
   <div class="tools">
     <button id="camBtn"><span class="dot" id="camDot"></span><span id="camTxt">Camera: off</span></button>
-    <button id="sheetBtn">Answer sheet</button>
     <button id="keyBtn">Answer key</button>
     <button class="fj" id="fjBtn">Final Jeopardy</button>
     <button id="setBtn">Settings</button>
@@ -286,11 +280,6 @@ main.cam .cat{font-size:clamp(11px,1.15vw,18px)}main.cam.big .cat{font-size:clam
     <div class="seg" id="wrSeg"></div>
     <div class="row"><button class="main" id="sdDone">Done</button></div>
   </div>
-</div>
-
-<div class="ov" id="sheetDlg" role="dialog" aria-modal="true" aria-labelledby="shh">
-  <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>One page per student. A4, landscape.</p></div>
-  <div id="sheetBody"></div>
 </div>
 
 <div class="ov" id="keyDlg" role="dialog" aria-modal="true" aria-labelledby="khd">
@@ -561,21 +550,16 @@ $("setCv").addEventListener("pointerdown",e=>{const r=e.currentTarget.getBoundin
 $("setCv").addEventListener("pointermove",e=>{if(drag<0)return;const r=e.currentTarget.getBoundingClientRect();setDiv(drag,(e.clientX-r.left)/r.width)});
 $("setCv").addEventListener("pointerup",()=>drag=-1);
 
-/* ---------- worksheet and answer key ---------- */
-function paper(key){
+/* ---------- answer key (the blank answer sheet is printed from lesson-materials) ---------- */
+function paper(){
   const grid=`<table><tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}<small>${c.q}</small></th>`).join('')}</tr>`+
     PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CLUES.map(col=>{const x=col[r];
-      if(r===3)return `<td class="ar"><b>Act it out.</b> <span class="cz">${fill(x.b,key?x.w:null)}</span></td>`;
-      return `<td><div class="cz">${fill(x.b,key?x.w:null)}</div><div class="lt"><span>Letter: ${key?`<i>${ZN[x.a]}</i>`:`<span class="bx"></span>`}</span><span>Right box? <span class="bx"></span></span></div></td>`}).join('')}</tr>`).join('')+`</table>`;
-  return `<div class="paper${key?" key":""}"><h2 id="${key?"khd":"shh"}">${key?"Answer key: Lean Canvas Jeopardy":"Lean Canvas Jeopardy: my answer sheet"}</h2>
-    ${key?"":`<div class="who"><span>Name:</span><span class="s">Class:</span><span class="s">No.:</span></div>`}
-    <p>${key?"Each blank shows the short answer from the game screen.":"After each question, the screen shows the answer. Find the same square. Write the letter in the small box and fill in the blank. Tick “Right box?” if you stood in the right box."}</p>${grid}
-    ${key?"":`<div class="home"><b>Home review:</b> take this sheet home. Read your answers again and fix any wrong blank. Say the six boxes and their questions to a family member. Bring the sheet back next lesson.
-      <div class="score"><span>My ticks: ____ / 18</span><span>Family member's signature: ____________________</span><span>Teacher check: ________</span></div></div>`}
-  </div>`;
+      if(r===3)return `<td class="ar"><b>Act it out.</b> <span class="cz">${fill(x.b,x.w)}</span></td>`;
+      return `<td><div class="cz">${fill(x.b,x.w)}</div><div class="lt"><span>Letter: <i>${ZN[x.a]}</i></span><span>Right box? <span class="bx"></span></span></div></td>`}).join('')}</tr>`).join('')+`</table>`;
+  return `<div class="paper key"><h2 id="khd">Answer key: Lean Canvas Jeopardy</h2>
+    <p>Check each blank on your answer sheet. Each blank shows the short answer from the game screen.</p>${grid}</div>`;
 }
-function sheets(){$("sheetBody").innerHTML=paper(false);$("keyBody").innerHTML=paper(true)}
-$("sheetBtn").addEventListener("click",()=>{sheets();$("sheetDlg").classList.add("on")});
+function sheets(){$("keyBody").innerHTML=paper()}
 $("keyBtn").addEventListener("click",()=>{sheets();$("keyDlg").classList.add("on")});
 document.querySelectorAll("[data-print]").forEach(b=>b.addEventListener("click",()=>{try{window.print()}catch(e){}}));
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".ov").classList.remove("on")));
@@ -597,7 +581,7 @@ $("resetBtn").addEventListener("click",e=>{
   S=Object.assign(fresh(),{secs:S.secs,wsecs:S.wsecs});armed=false;b.textContent="New game";draw();
 });
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;
-  for(const id of ["camDlg","setDlg","sheetDlg","keyDlg"])if($(id).classList.contains("on")){$(id).classList.remove("on");status();return}
+  for(const id of ["camDlg","setDlg","keyDlg"])if($(id).classList.contains("on")){$(id).classList.remove("on");status();return}
   if($("clue").classList.contains("on"))closeClue()});
 
 function start(d){S=Object.assign(fresh(),d&&Array.isArray(d.done)?{secs:d.secs||20,wsecs:d.wsecs??30,done:d.done}:{});draw();status();autoCam()}
