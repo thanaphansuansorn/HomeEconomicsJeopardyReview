@@ -270,7 +270,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,24px) 10px}
   <div class="row pbar"><button class="main" data-print>Print</button><button data-close>Close</button><p>Show this at the end. Students check their worksheet square by square.</p></div>
   <div class="paper key">
     <h2 id="kh">Answer key: check your worksheet</h2>
-    <p>Each right answer in the 100, 200 and 300 rows and in Final Jeopardy = 1 tick. Total 24.</p>
+    <p>Check the letter and the short answer in each square. You get 1 tick for each 100, 200 or 300 question and each Final Jeopardy card where you stood in the right box. Total 24.</p>
     <table id="kTable"></table>
     <p style="margin-top:10px"><b>Final Jeopardy: cloth bag.</b></p>
     <div class="fjr" id="kFj"></div>
@@ -522,8 +522,8 @@ $("setCv").addEventListener("pointerup",()=>drag=-1);
 /* ---------- worksheet and answer key ---------- */
 function sheets(){
   $("shTable").innerHTML=`<tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}</th>`).join('')}</tr>`+
-    PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CATS.map(()=>r===3?`<td class="ar">My sentence:</td>`:`<td>Letter: ___<span class="tick"><span class="bx"></span></span></td>`).join('')}</tr>`).join('');
-  $("shFj").innerHTML=FJ.map((f,i)=>`<div><b>Card ${i+1}</b>Letter: ___<span class="tick"><span class="bx"></span></span></div>`).join('');
+    PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CATS.map(()=>r===3?`<td class="ar">My sentence:</td>`:`<td>Letter: ___<span class="tick"><span class="bx"></span></span><br>Answer:</td>`).join('')}</tr>`).join('');
+  $("shFj").innerHTML=FJ.map((f,i)=>`<div><b>Card ${i+1}</b>Letter: ___<span class="tick"><span class="bx"></span></span><br>Box:</div>`).join('');
   $("kTable").innerHTML=`<tr><th class="pt"></th>${CATS.map(c=>`<th>${c.n}</th>`).join('')}</tr>`+
     PTS.map((p,r)=>`<tr><td class="pt">${p}</td>${CLUES.map(col=>{const x=col[r];return r===3?`<td class="ar">${esc(x.w)}</td>`:`<td><i>${ZN[x.a]}</i>${esc(x.w)}</td>`}).join('')}</tr>`).join('');
   $("kFj").innerHTML=FJ.map((f,i)=>`<div><b>Card ${i+1}</b>${ZN[f.a]}  ${esc(f.c[f.a])}</div>`).join('');
@@ -557,6 +557,8 @@ function start(d){S=Object.assign(fresh(),d&&Array.isArray(d.done)?{secs:d.secs|
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 requestAnimationFrame(paint);
+/* keep the "about N faces" labels fresh while students stand still after the timer */
+setInterval(()=>{if(cur&&cur.phase==="stay"&&Cam.ready())render()},1000);
 }
 </script>
 </body>
