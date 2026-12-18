@@ -14,6 +14,10 @@ At the end, open **Answer key**: students check their worksheet square by square
 
 ## Before class
 
-- **Worksheet**, then **Print**: one per student (A4 landscape). **Answer key** can be printed too.
+- **Answer sheet**, then **Print**: two pages per student (A4 landscape, print both sides). Part A is fill in the blank, Part B is matching, Part C is Final Jeopardy, plus a home review. **Answer key** can be printed too.
 - Tape three boxes on the floor: A left, B middle, C right (as students look at the screen).
 - **Camera** (optional): put the webcam on top of the screen facing the class, press **Start camera**, click Allow, and drag the yellow lines to match the boxes. The face finder loads from the internet. Next time, the camera turns on by itself. Use **Bigger** / **Hide** on the live camera panel.
+
+## Lesson materials
+
+The `lesson-materials` folder has the lesson plan (Word, 100 minutes), the answer sheet and the answer key (PDF). The answer sheet is the same one the game prints.
