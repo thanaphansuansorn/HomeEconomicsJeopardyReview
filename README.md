@@ -1,22 +1,20 @@
 # Home Economics Jeopardy Review
 
-`index.html` is **Lean Canvas Jeopardy: Walk to answer**, a whole-class review game for 30 students.
+`index.html` is **Lean Canvas Jeopardy: Walk to answer**, a whole-class review game for about 30 students. No camera is needed.
 
-- The teacher opens a clue. Students walk into floor box A, B or C in 20 seconds (or act for 30 seconds on Act-it-out tiles).
-- A webcam counts the people in each box, then the game reveals the answer with a short reason.
-- The class plays against the teacher: if enough students are right (goal 60%, can be changed), the class gets the points.
+## How a question works
 
-## How to run
+1. The teacher opens a tile and reads the clue.
+2. Press **Start**. Students walk to floor box A, B or C before the time ends (20 seconds), then stay in the box.
+3. Press **Reveal answer**. The screen shows the answer and a short reason.
+4. Every student writes the answer on the **answer sheet**, in the square that matches the tile, and ticks the box if they stood in the right place. Press **Writing time** for a 30-second timer.
+5. The teacher counts the students in the right box and types the number. If 60% or more are right, the class gets the points; if not, the teacher does.
 
-Open `index.html` in Chrome on the classroom computer and click **Allow** for the camera.
-No install is needed. The "AI people finder" counting mode needs the internet; "Body area" works offline.
+Act-it-out tiles (400): everybody acts for 30 seconds, then writes a sentence. The teacher picks who gets the points.
+Final Jeopardy: six cloth-bag cards, one walk each.
 
-## Camera setup (once before class)
+## Before class
 
-1. Put the camera at the front, up high, looking down at the floor.
-2. Tape three big boxes on the floor: A left, B middle, C right (as students look at the screen).
-3. Clear the floor and press **Take empty-floor photo**.
-4. Drag the yellow lines so each box is in its own column.
-5. In **Settings**, set how many students are playing today.
-
-If a count is wrong, the teacher can fix it with the − / + buttons before revealing the answer.
+- Click **Answer sheet**, then **Print**: one sheet per student (A4 landscape).
+- Tape three boxes on the floor: A left, B middle, C right (as students look at the screen).
+- In **Settings**, set how many students are playing, the goal %, and the walk and writing times.
